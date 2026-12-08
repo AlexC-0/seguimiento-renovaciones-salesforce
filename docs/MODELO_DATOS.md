@@ -77,7 +77,7 @@ La obligatoriedad declarativa se aplica al dato, no solo a la página. Las fórm
 
 Los lookups no comparten propietario ni conceden acceso automáticamente al padre. La relación de origen de un seguimiento es obligatoria y no se puede cambiar; repetir una ejecución no religa seguimientos existentes.
 
-Restrict protege referencias activas, pero no sustituye la retirada del permiso Delete. La propia eliminación de seguimientos, incidencias y ejecuciones debe impedirse mediante los permisos ordinarios de la fase de acceso. Las reglas de validación no interceptan eliminaciones. También deben probarse las particularidades de registros en la papelera antes de atribuir conservación completa. Véanse [relaciones y eliminación](https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5) y [User](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-user.html).
+Restrict protege referencias activas, pero no sustituye la retirada del permiso Delete. La propia eliminación de seguimientos, incidencias y ejecuciones debe impedirse mediante los permisos ordinarios de acceso comercial. Las reglas de validación no interceptan eliminaciones. También deben probarse las particularidades de registros en la papelera antes de atribuir conservación completa. Véanse [relaciones y eliminación](https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5) y [User](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-user.html).
 
 ## Decisiones sobre identidad y textos
 
@@ -114,7 +114,7 @@ Las incidencias son anexos inmutables: cualquier actualización se rechaza. Una 
 
 Las listas restringidas y la obligatoriedad de los campos complementan estas 19 reglas activas. Salesforce aceptó y desplegó los 58 componentes del modelo. Los bloques anónimos verificaron 117 casos declarativos; no acreditan todas las operaciones o excepciones de plataforma ni la matriz de acceso.
 
-## Acceso implementado en fase 2
+## Acceso comercial y operación técnica
 
 La [matriz efectiva](ACCESO.md) concentra perfil, Permission Sets, grupos, funciones, compartición y procedimiento de transferencia. Comercial tiene lectura de contratos y actualización funcional de estado y notas de seguimientos asignados. Coordinación crea y edita contratos, gestiona y reasigna seguimientos y lee ejecuciones e incidencias. Ninguno elimina los cuatro objetos ni recibe permisos administrativos.
 
@@ -124,7 +124,7 @@ Los campos universalmente obligatorios pueden mantener controles de edición aun
 
 La lectura del contrato tras transferencias se mantiene mediante concesiones Manual de lectura, con revisión explícita del propietario y de accesos anteriores. No hay sincronización automática. Account y User conservan su compartición global; no se afirma aislamiento de las cuentas estándar.
 
-P06_OperadorRenovaciones y P06_ProcesarRenovaciones autorizan el servicio y Batch de fase 3. Cuatro reglas adicionales comparten el ámbito de renovaciones con P06_Operadores. P06_VerificacionModelo se conserva separado y limitado a la cuenta técnica.
+P06_OperadorRenovaciones y P06_ProcesarRenovaciones autorizan el servicio de lanzamiento y Batch de renovaciones. Cuatro reglas adicionales comparten el ámbito de renovaciones con P06_Operadores. P06_VerificacionModelo se conserva separado y limitado a la cuenta técnica.
 
 ### Lanzamiento y límites
 
@@ -132,11 +132,11 @@ El lanzamiento técnico de clases mediante Apex anónimo requiere permisos espec
 
 La validación de propietario usuario cubre los guardados que ejecutan validaciones. Algunas operaciones de transferencia masiva o de Salesforce Classic no las ejecutan; no se habilitarán como alternativa a los controles de acceso. La fase 2 rechazó también la transferencia en el formulario Classic directo ensayado; no extrapola ese resultado a todas las operaciones. Véase [validaciones y cambios de propietario](https://help.salesforce.com/s/articleView?id=000385142&language=en_US&type=1).
 
-Desplegado: Private, restricciones de referencias, campo único y reglas declarativas. El permiso técnico permite leer Aplicable__c, DiasRestantes__c y AsyncApexJobId__c, y leer/editar Notas__c, Solicitante__c, Finalizacion__c, RequiereReconciliacion__c, Contrato__c de incidencia, ClaveIntentada__c, Mensaje__c y CamposAfectados__c. No añade permisos de sistema, objetos o eliminación. La matriz comercial, la compartición y las transferencias se completaron en fase 2 con el alcance de ACCESO.md. El control canónico y el operador se incorporan en fase 3 sin cambiar campos ni validaciones. Las decisiones de modos USER_MODE y las dos lecturas técnicas limitadas en modo sistema se documentan en [DECISIONES-PROCESAMIENTO.md](DECISIONES-PROCESAMIENTO.md).
+Desplegado: Private, restricciones de referencias, campo único y reglas declarativas. El permiso técnico permite leer Aplicable__c, DiasRestantes__c y AsyncApexJobId__c, y leer/editar Notas__c, Solicitante__c, Finalizacion__c, RequiereReconciliacion__c, Contrato__c de incidencia, ClaveIntentada__c, Mensaje__c y CamposAfectados__c. No añade permisos de sistema, objetos o eliminación. La matriz comercial, la compartición y las transferencias se completaron en fase 2 con el alcance de ACCESO.md. El control canónico y el operador se incorporan en fase 3 sin cambiar campos ni validaciones. Las decisiones de modos USER_MODE y las dos lecturas técnicas limitadas en modo sistema se documentan en [Decisiones de procesamiento y transacciones](DECISIONES-PROCESAMIENTO.md).
 
-## Comprobaciones realizadas en fase 1B
+## Comprobaciones históricas del modelo
 
-La validación remota detectó que el lookup a User no admite la configuración de obligatoriedad universal prevista. Se mantiene el requisito mediante SolicitanteObligatorio, sin cambiar ContextoInmutable. El modelo conserva cuatro objetos y 35 campos y pasa de 18 a 19 reglas activas. La obligatoriedad mediante validación sigue el [mecanismo documentado de Salesforce](https://help.salesforce.com/s/articleView?id=000003107&language=en_US&type=1). Las comprobaciones reproducibles de [COMPROBACION-MODELO.md](COMPROBACION-MODELO.md) están compiladas y ejecutadas: 12 casos de contratos, 51 de seguimientos y aplicabilidad, 37 de ejecuciones y 17 de incidencias, todos correctos.
+La validación remota detectó que el lookup a User no admite la configuración de obligatoriedad universal prevista. Se mantiene el requisito mediante SolicitanteObligatorio, sin cambiar ContextoInmutable. El modelo conserva cuatro objetos y 35 campos y pasa de 18 a 19 reglas activas. La obligatoriedad mediante validación sigue el [mecanismo documentado de Salesforce](https://help.salesforce.com/s/articleView?id=000003107&language=en_US&type=1). Las comprobaciones reproducibles de [Comprobación del modelo declarativo](COMPROBACION-MODELO.md) están compiladas y ejecutadas: 12 casos de contratos, 51 de seguimientos y aplicabilidad, 37 de ejecuciones y 17 de incidencias, todos correctos.
 
 Los scripts utilizan fixtures propios y verifican el código de error y, para las validaciones personalizadas, un fragmento específico del mensaje esperado. Un rechazo por otra causa no se contabiliza como éxito. Las operaciones exploratorias se revierten incluso si fueran aceptadas inesperadamente; los registros base se conservan y se incluyen en un inventario.
 
@@ -146,6 +146,6 @@ Al cierre de fase 1B no se habían ejecutado pruebas de eliminación ni por role
 
 ## Diagnóstico de reconciliación revisado
 
-La revisión de fase 3 no añade campos ni cambia validaciones. En incidencias con CodigoError__c=CONTRASTE_JOB, ClaveIntentada__c contiene la huella versionada de la observación del job, no una identidad de seguimiento. Mensaje__c explica el estado, contadores informados y detalle saneado. Una observación nueva añade una incidencia; no se actualizan ni eliminan las previas.
+La revisión histórica del diagnóstico no añadió campos ni cambió validaciones. En incidencias con CodigoError__c=CONTRASTE_JOB, ClaveIntentada__c contiene la huella versionada de la observación del job, no una identidad de seguimiento. Mensaje__c explica el estado, contadores informados y detalle saneado. Una observación nueva añade una incidencia; no se actualizan ni eliminan las previas.
 
 LotesFallidos conserva resultados históricos y solo puede aumentarse automáticamente bajo las condiciones de la [política de diagnóstico](DIAGNOSTICO-Y-TRAZABILIDAD.md). Cero en ese campo con RequiereReconciliacion=true no acredita ausencia de fallos: puede significar que no hay un número de lotes atribuible con certeza. Evaluados, Creados, YaExistentes, Omitidos y Fallidos no se reconstruyen a partir del job. La persistencia de diagnóstico y estado es atómica.

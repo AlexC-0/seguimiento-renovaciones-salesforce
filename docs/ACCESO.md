@@ -37,7 +37,7 @@ El perfil P06_BaseComercial no concede CRUD sobre Account ni los objetos de reno
 
 Ninguno concede Delete, View All Records, Modify All Records, View All Data, Modify All Data, Author Apex, View Setup, gestión de usuarios ni Transfer Any Entity. Ambos incorporan API Enabled, Run Reports, Lightning Experience User y Prevent Classic Experience. El perfil conserva cinco capacidades básicas de plataforma inventariadas en [acceso-final.json](evidencias-fase-2/acceso-final.json), sin CRUD adicional ni permisos administrativos. No hay grupos de Permission Sets asignados.
 
-P06_VerificacionModelo permanece exclusivamente en la cuenta técnica. No constituye el permiso de operador: P06_OperadorRenovaciones se añade por separado en fase 3.
+P06_VerificacionModelo permanece exclusivamente en la cuenta técnica. No constituye el permiso de operador: P06_OperadorRenovaciones se incorporó por separado para el procesamiento y contraste.
 
 ## Campos y propietario
 
@@ -78,7 +78,7 @@ Se crearon dos identidades ficticias sobre las dos licencias Salesforce libres, 
 
 El cambio de función queda registrado en [configuracion.json](evidencias-fase-2/configuracion.json). Las identidades, usuarios y asignaciones concretas permanecen en el inventario privado. El acceso delegado temporal se restauró a false y se verificó por lectura.
 
-## Operador de fase 3
+## Operador de procesamiento y contraste
 
 P06_OperadorRenovaciones concede el permiso personalizado P06_ProcesarRenovaciones y acceso a ServicioRenovaciones y LoteRenovaciones. Exige autorización en servicio, constructor y callbacks del Batch, así como en el contraste. El job debe estar vinculado a la ejecución del solicitante actual.
 
@@ -97,8 +97,8 @@ La demostración usa esa cuenta técnica con su perfil administrativo previo; no
 
 UserRecordAccess confirma que B puede leer y editar los 120 seguimientos nuevos y leer sus 120 contratos; no puede editar contratos ni eliminar registros. A conserva lectura y edición de los 120 seguimientos y contratos, sin eliminación. El informe se compara con SOQL bajo la misma cuenta técnica: 126 filas coincidentes, 119 nuevas, cerrado excluido y En curso incluido. No equivale a una nueva ejecución del informe como A o B; las sesiones comerciales comprobadas pertenecen a fase 2. Login As permanece false. Evidencia: [acceso-informe.json](evidencias-fase-3/acceso-informe.json).
 
-## Comprobación de responsable en fase 5
+## Comprobación histórica de cambio de responsable
 
 Un contrato nuevo pasó de B a A antes de generar el seguimiento para su fecha alternativa. El seguimiento original conservó B y el nuevo tomó A; la repetición posterior no reasignó ninguno. Se conserva una concesión Manual Read del contrato para B, justificada por su seguimiento anterior. UserRecordAccess confirma lectura del contrato sin edición para B, edición de su propio seguimiento y denegación de lectura del nuevo seguimiento de A. A conserva edición del contrato y del nuevo seguimiento.
 
-La transferencia fue técnica, con concesión temporal dedicada al ensayo histórico de renovaciones_Reasignar al operador, retirada junto con su Permission Set al terminar. La comprobación final confirma permisos originales y usuarios/grupos intactos; no se concedieron permisos a las cuentas comerciales ni se usó Login As. Son operaciones técnicas y consultas UserRecordAccess, no acciones de una nueva sesión comercial. [Detalle de fase 5](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md), [acceso observado](evidencias-fase-5/05-alternativa-acceso.json) y [restauración](evidencias-fase-5/permiso-restaurado.json).
+La transferencia fue técnica, con concesión temporal exclusiva de P06_Reasignar al operador, retirada junto con su Permission Set al terminar. La comprobación final confirma permisos originales y usuarios/grupos intactos; no se concedieron permisos a las cuentas comerciales ni se usó Login As. Son operaciones técnicas y consultas UserRecordAccess, no acciones de una nueva sesión comercial. [Cambios de vencimiento y responsable](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md), [acceso observado](evidencias-fase-5/05-alternativa-acceso.json) y [restauración](evidencias-fase-5/permiso-restaurado.json).

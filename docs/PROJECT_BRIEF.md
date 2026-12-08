@@ -12,17 +12,17 @@ Se utilizan páginas, listas e informes estándar. Se excluyen LWC, Flow, integr
 
 ## Selección y ventana
 
-El lanzamiento de fase 3 fija una sola fecha de corte a partir de la fecha local del solicitante y conserva su TimeZoneSidKey. La ventana es `[fecha de corte, fecha de corte + 30 días]`: ambos extremos incluidos, 31 fechas de calendario. No es una duración de 720 horas.
+El lanzamiento de procesamiento por lotes fija una sola fecha de corte a partir de la fecha local del solicitante y conserva su TimeZoneSidKey. La ventana es `[fecha de corte, fecha de corte + 30 días]`: ambos extremos incluidos, 31 fechas de calendario. No es una duración de 720 horas.
 
 Solo serán elegibles contratos Activos con vencimiento dentro de esa ventana. Los datos actuales se releerán antes de crear seguimientos de cada lote, usando siempre el corte original. Los contratos que entren después de la selección inicial podrán recogerse en otra ejecución. El procesamiento no recalculará el corte entre lotes ni al cruzar medianoche.
 
-La relectura reduce la obsolescencia; no demuestra por sí sola aislamiento frente a cambios concurrentes. La política transaccional está implementada en el Batch y documentada en [DECISIONES-FASE-3](DECISIONES-PROCESAMIENTO.md); los ensayos reales y sus límites se consolidan en [ACEPTACION-V1](ACEPTACION-V1.md).
+La relectura reduce la obsolescencia; no demuestra por sí sola aislamiento frente a cambios concurrentes. La política transaccional está implementada en el Batch y documentada en [decisiones de procesamiento](DECISIONES-PROCESAMIENTO.md); los ensayos reales y sus límites se consolidan en [ACEPTACION-V1](ACEPTACION-V1.md).
 
 ## Identidad y cambios
 
 La identidad implementada es `IdContrato18|YYYY-MM-DD`, de 29 caracteres. El Id se normaliza a 18 caracteres y la fecha se forma sin depender de la configuración regional. Responsable y ejecución quedan fuera de la clave.
 
-El campo obligatorio y único está definido en metadatos. La fase 3 incorpora generación canónica y protección before insert: calcula la clave ausente y rechaza otra representación incompatible de la pareja. La unicidad del campo no demuestra la idempotencia del sistema completo.
+El campo obligatorio y único está definido en metadatos. La protección before insert de la identidad canónica calcula la clave ausente y rechaza otra representación incompatible de la pareja. La unicidad del campo no demuestra la idempotencia del sistema completo.
 
 La repetición y el solapamiento no deberán sobrescribir estado, notas, propietario ni ejecución de origen de un seguimiento existente. Los conflictos de unicidad deberán distinguir una identidad ya persistida de otros errores.
 
@@ -48,7 +48,7 @@ La recuperación será manual, con revisión de resultados persistidos, incidenc
 
 La [matriz consolidada AC-01 a AC-20](ACEPTACION-V1.md) contiene evidencia, nivel, cobertura parcial y límites aceptados. El [recorrido funcional](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md) documenta los cambios de vencimiento y responsable y la aceptación pendiente al terminar aquella fase; la decisión posterior se registra en [CIERRE-V1](CIERRE-V1.md). Los criterios exigidos de la tabla siguiente se conservan.
 
-La tabla define la aceptación integral de V1. Fase 1B comprobó el modelo declarativo con 117 casos; fase 2 comprobó las funciones comerciales de AC-14, las denegaciones ordinarias de AC-15, el informe AC-16 y la conservación de AC-17. Fase 3 incorpora operador, procesamiento, identidad y repetición, con pruebas unitarias y dos jobs reales de tres lotes. [PROCESAMIENTO-POR-LOTES.md](PROCESAMIENTO-POR-LOTES.md) conserva esa evidencia histórica. [SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md) añade solapamiento observado, rechazo individual y recuperación manual. La fase 4B añade reversión completa de lote y aborto previo al inicio. La colisión de inserción, el cruce real de medianoche, el cambio estacional y el aborto durante el procesamiento siguen sin demostración real; no se equipara la aceptación con límites a la verificación íntegra de estos criterios.
+La tabla define la aceptación integral de V1. Fase 1B comprobó el modelo declarativo con 117 casos; fase 2 comprobó las funciones comerciales de AC-14, las denegaciones ordinarias de AC-15, el informe AC-16 y la conservación de AC-17. Fase 3 incorpora operador, procesamiento, identidad y repetición, con pruebas unitarias y dos jobs reales de tres lotes. [Procesamiento por lotes y repetición](PROCESAMIENTO-POR-LOTES.md) conserva esa evidencia histórica. [Solapamiento y rechazo individual](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md) añade solapamiento observado, rechazo individual y recuperación manual. La fase 4B añade reversión completa de lote y aborto previo al inicio. La colisión de inserción, el cruce real de medianoche, el cambio estacional y el aborto durante el procesamiento siguen sin demostración real; no se equipara la aceptación con límites a la verificación íntegra de estos criterios.
 
 | ID | Escenario | Resultado exigido |
 |---|---|---|
@@ -75,7 +75,7 @@ La tabla define la aceptación integral de V1. Fase 1B comprobó el modelo decla
 
 Los apartados de fases siguientes conservan su cobertura y estado de aceptación históricos, anteriores al cierre documental.
 
-## Cobertura añadida en fase 4A
+## Cobertura histórica de solapamiento y rechazo individual
 
 | Criterio | Evidencia real añadida | Límite |
 |---|---|---|
@@ -89,7 +89,7 @@ Los apartados de fases siguientes conservan su cobertura y estado de aceptación
 
 Al cierre de fase 4A, AC-08, el cruce real de medianoche de AC-03 y el cambio estacional de AC-20 seguían pendientes de evidencia real. Tres regresiones locales verificaron el observador de ese ensayo; las 20 pruebas Apex corresponden a la revisión de fase 3. La cobertura añadida después figura en fase 4B; V1 sigue abierta.
 
-## Cobertura añadida en fase 4B
+## Cobertura histórica de reversión, aborto y recuperación
 
 | Criterio | Evidencia real añadida | Límite |
 |---|---|---|
@@ -99,8 +99,8 @@ Al cierre de fase 4A, AC-08, el cruce real de medianoche de AC-03 y el cambio es
 | AC-16 | Informe y SOQL coinciden en 179 IDs, 19 nuevos incluidos y un cerrado excluido | Cuenta técnica, no nueva sesión comercial |
 | AC-17 | 374 anteriores y 82 evidencias intactos, 48 nuevos conservados, historias adversas sin cambios | Se separan campos temporales y de visualización |
 
-No se amplía la cobertura de colisión de inserción, medianoche o cambio estacional. La conservación de datos tras recuperación no limpia automáticamente RequiereReconciliacion de los intentos adversos. V1 sigue abierta. [Resultados de fase 4B](REVERSION-ABORTO-Y-RECUPERACION.md).
+No se amplía la cobertura de colisión de inserción, medianoche o cambio estacional. La conservación de datos tras recuperación no limpia automáticamente RequiereReconciliacion de los intentos adversos. V1 sigue abierta. [Reversión, aborto y recuperación](REVERSION-ABORTO-Y-RECUPERACION.md).
 
-## Límites de fase 1A
+## Límites de la preparación inicial
 
 Se preparan metadatos locales y diseño de seguridad. No se implementan Batch, servicio de lanzamiento, triggers, generación de clave, reconciliación, datos, permisos completos ni informe. La compilación, el despliegue y la comprobación funcional requieren un entorno dedicado y una fase posterior.

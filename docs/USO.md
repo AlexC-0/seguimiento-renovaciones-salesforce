@@ -16,7 +16,7 @@ Los campos obligatorios protegidos pueden mostrar controles de edición de Sales
 
 La misma aplicación incorpora Ejecuciones de renovación e Incidencias de renovación en lectura. Coordinación puede crear y editar contratos y usar Cambiar propietario en contratos o seguimientos. Debe desactivar el envío de notificación y completar el [procedimiento de acceso y reasignación](ACCESO.md), incluida la compartición de lectura del contrato.
 
-Los seguimientos conservan su responsable cuando cambia el propietario del contrato, salvo reasignación explícita. Cambiar fecha o estado del contrato recalcula Aplicable; no altera la historia del seguimiento. Los fixtures iniciales de fases 1B y 2 comprobaron el modelo sin jobs Batch. Las ejecuciones posteriores de fases 3 a 5 sí están vinculadas a trabajos reales; las incidencias de fases 4A y 4B incluyen fallos reales y diagnósticos de reconciliación. Consultar el Id de job, los recibos y la fase de procedencia antes de interpretar un registro.
+Los seguimientos conservan su responsable cuando cambia el propietario del contrato, salvo reasignación explícita. Cambiar fecha o estado del contrato recalcula Aplicable; no altera la historia del seguimiento. Las muestras iniciales del modelo y de gestión comercial se comprobaron sin jobs Batch. Las ejecuciones posteriores de procesamiento por lotes, solapamiento, recuperación y cambios de vencimiento sí están vinculadas a trabajos reales. Las incidencias de rechazo individual y reversión incluyen fallos reales y diagnósticos de reconciliación. Consultar el Id de job, los recibos y el ensayo de procedencia antes de interpretar un registro.
 
 ## Informe operativo
 
@@ -30,7 +30,7 @@ El nombre solicitado superaba el máximo de 40 caracteres de Salesforce. El tít
 
 ## Procesamiento manual
 
-La fase 3 incorpora el recorrido técnico descrito en [PROCESAMIENTO-POR-LOTES.md](PROCESAMIENTO-POR-LOTES.md). El comercial continúa trabajando en la aplicación estándar. Los seguimientos generados empiezan Pendiente, pertenecen al responsable observado en el contrato y conservan la ejecución de origen. Repetir el procesamiento no reabre cierres ni sobrescribe notas o propietarios. Cerrar un seguimiento no renueva el contrato.
+El recorrido técnico está descrito en [Procesamiento por lotes y repetición](PROCESAMIENTO-POR-LOTES.md). El comercial continúa trabajando en la aplicación estándar. Los seguimientos generados empiezan Pendiente, pertenecen al responsable observado en el contrato y conservan la ejecución de origen. Repetir el procesamiento no reabre cierres ni sobrescribe notas o propietarios. Cerrar un seguimiento no renueva el contrato.
 
 ## Lanzar y observar como operador
 
@@ -45,11 +45,11 @@ La organización debe estar identificada y autenticada manualmente. Verificar el
 Ejemplo PowerShell, con variables informadas a partir del destino y los recibos propios; no contiene IDs de demostración:
 
 ~~~powershell
-$destinoP06 = 'ALIAS_EXPLICITO_DEL_DESTINO_AUTORIZADO'
-$archivoLanzamientoP06 = 'RUTA_LOCAL_DE_LA_COPIA_REVISADA.apex'
-sf apex run --target-org $destinoP06 --api-version 65.0 --file $archivoLanzamientoP06
-$jobP06 = 'ID_DEL_JOB_DEVUELTO'
-sf data query --target-org $destinoP06 --api-version 65.0 --query "SELECT Id, Status, NumberOfErrors, JobItemsProcessed, TotalJobItems, CompletedDate FROM AsyncApexJob WHERE Id = '$jobP06'"
+$destinoRenovaciones = 'ALIAS_EXPLICITO_DEL_DESTINO_AUTORIZADO'
+$archivoLanzamiento = 'RUTA_LOCAL_DE_LA_COPIA_REVISADA.apex'
+sf apex run --target-org $destinoRenovaciones --api-version 65.0 --file $archivoLanzamiento
+$trabajoProcesamiento = 'ID_DEL_JOB_DEVUELTO'
+sf data query --target-org $destinoRenovaciones --api-version 65.0 --query "SELECT Id, Status, NumberOfErrors, JobItemsProcessed, TotalJobItems, CompletedDate FROM AsyncApexJob WHERE Id = '$trabajoProcesamiento'"
 ~~~
 
 La aplicación ofrece Ejecuciones e Incidencias en lectura para coordinación. En el detalle de ejecución revisar Estado, AsyncApexJobId, corte/ventana/zona, resultados, LotesFallidos y RequiereReconciliacion. Los listados deben filtrarse por la ejecución examinada para no mezclar fixtures iniciales con otros intentos.
@@ -64,7 +64,7 @@ El contraste observa el trabajo, conserva resultados confirmados y puede registr
 
 La ecuación es evaluados = creados + ya existentes + omitidos + fallidos. LotesFallidos registra reversiones aparte. Un fallo individual confirmado puede dejar éxitos del mismo lote; un execute revertido no deja sus resultados tentativos. Una recuperación correcta no borra incidencias ni limpia automáticamente la reconciliación histórica.
 
-Una vez revisada y resuelta la causa mediante una actuación autorizada, inventariar otra vez el conjunto y lanzar expresamente una nueva ejecución con los IDs permitidos. Los existentes conservan estado, notas, propietario y origen; solo se crean identidades elegibles ausentes. Conservar el intento anterior y comparar antes/después. Los ensayos ya realizados y sus límites están en [FASE-4A](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md), [FASE-4B](REVERSION-ABORTO-Y-RECUPERACION.md) y [FASE-5](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md).
+Una vez revisada y resuelta la causa mediante una actuación autorizada, inventariar otra vez el conjunto y lanzar expresamente una nueva ejecución con los IDs permitidos. Los existentes conservan estado, notas, propietario y origen; solo se crean identidades elegibles ausentes. Conservar el intento anterior y comparar antes/después. Los ensayos ya realizados y sus límites están en [Solapamiento y rechazo individual](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md), [Reversión, aborto y recuperación](REVERSION-ABORTO-Y-RECUPERACION.md) y [Cambios de vencimiento y responsable](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md).
 
 ## Fechas, responsabilidad e historia
 
@@ -72,4 +72,4 @@ La clave es la pareja contrato y fecha de vencimiento capturada. Cambiar el venc
 
 Cambiar el propietario del contrato solo afecta al responsable inicial de seguimientos nuevos. Para los anteriores, cualquier reasignación es explícita y requiere revisar el acceso al contrato mediante [ACCESO](ACCESO.md). No se transfiere automáticamente la historia ni se modifica su ejecución de origen.
 
-Los programas Node de cada fase son procedimientos históricos dependientes de inventarios privados, no comandos genéricos de operación ni instalación. No relanzarlos para consultar resultados: leer sus evidencias. La [matriz de aceptación](ACEPTACION-V1.md) resume la cobertura y la [guía de instalación](INSTALACION.md) separa los pasos reutilizables de esos ensayos.
+Los programas Node de los ensayos son procedimientos históricos dependientes de inventarios privados, no comandos genéricos de operación ni instalación. No relanzarlos para consultar resultados: leer sus evidencias. La [matriz de aceptación](ACEPTACION-V1.md) resume la cobertura y la [guía de instalación](INSTALACION.md) separa los pasos reutilizables de esos ensayos.

@@ -34,7 +34,7 @@ Fase 2 completada: gestión comercial estándar, acceso por función, compartici
 
 Validación funcional de cambios de vencimiento y responsable, matriz AC-01 a AC-20 y preparación documental del cierre sobre 69622d3013fbc77fc69877dcadddfde3dbae6be2. Destino exclusivo p06-renovaciones-dev, API 65.0; conservar los 422 registros y todas las evidencias previas. Usar dos contratos nuevos con filtros explícitos; no repetir ensayos adversos históricos ni instalación limpia.
 
-Mantener inactivas las tres reglas de ensayo anteriores y no activar Login As o trazas. Reasignación técnica autorizada mediante concesión temporal dedicada al ensayo histórico de renovaciones_Reasignar al operador existente; validar su componente fuera del paquete de aplicación, retirar asignación y componente al terminar y verificar permisos originales. No alterar usuarios ficticios, roles, perfiles o grupos. Comparticiones manuales solo para los contratos nuevos.
+Mantener inactivas las tres reglas de ensayo anteriores y no activar Login As o trazas. Reasignación técnica autorizada mediante concesión temporal exclusiva de P06_Reasignar al operador existente; validar su componente fuera del paquete de aplicación, retirar asignación y componente al terminar y verificar permisos originales. No alterar usuarios ficticios, roles, perfiles o grupos. Comparticiones manuales solo para los contratos nuevos.
 
 Separar preparación técnica, UserRecordAccess y sesiones comerciales. Documentar cobertura parcial y decisiones de aceptación pendientes sin rebajar criterios ni cerrar V1. No ejecutar staging, commit, push ni equivalentes; la publicación es manual.
 

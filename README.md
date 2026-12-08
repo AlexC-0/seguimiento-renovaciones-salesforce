@@ -10,17 +10,17 @@ Se conserva el inventario de 432 registros de negocio y una compartición manual
 
 ### Resultados históricos que sustentan la aceptación
 
-Fase 5 comprobada el 24/11/2026: cambio de vencimiento, transferencia y restauración con tres jobs; creaciones 2, 2 y 0, con dos existentes al restaurar y sin reabrir el cerrado. Los 422 registros anteriores y 133 archivos históricos siguen intactos; se conservan diez registros nuevos y una compartición de lectura. El permiso temporal está retirado. [Resultados](docs/CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md), [matriz de aceptación](docs/ACEPTACION-V1.md) y [guía de instalación](docs/INSTALACION.md).
+Cambios de vencimiento y responsable comprobados el 24/11/2026: cambio de vencimiento, transferencia y restauración con tres jobs; creaciones 2, 2 y 0, con dos existentes al restaurar y sin reabrir el cerrado. Los 422 registros anteriores y 133 archivos históricos siguen intactos; se conservan diez registros nuevos y una compartición de lectura. El permiso temporal está retirado. [Resultados](docs/CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md), [matriz de aceptación](docs/ACEPTACION-V1.md) y [guía de instalación](docs/INSTALACION.md).
 
-Fase 3 implementada, validada y desplegada en la Developer Edition dedicada del ensayo histórico, API 65.0. Ese entorno no acredita autenticación vigente; hoy solo se dispone de una org Developer compartida. El lanzamiento manual captura una fecha y zona horaria, selecciona contratos Activos en la ventana inclusiva de 30 días y crea seguimientos mediante Batch Apex. La identidad canónica protege las inserciones y la repetición conserva los seguimientos existentes.
+Procesamiento por lotes implementado, validado y desplegado en la Developer Edition dedicada del ensayo histórico, API 65.0. Ese entorno no acredita autenticación vigente; hoy solo se dispone de una org Developer compartida. El lanzamiento manual captura una fecha y zona horaria, selecciona contratos Activos en la ventana inclusiva de 30 días y crea seguimientos mediante Batch Apex. La identidad canónica protege las inserciones y la repetición conserva los seguimientos existentes.
 
 Revisión acotada del 24/11/2026: diagnóstico de reconciliación corregido y trazabilidad de fuentes contrastada. [Resultados y límites](docs/DIAGNOSTICO-Y-TRAZABILIDAD.md).
 
 Pruebas Apex: 20/20 correctas, incluidas las 14 anteriores y seis regresiones. Demostración real: 120 contratos elegibles, cuatro controles excluidos y tres lotes de tamaño máximo 50. El primer lanzamiento creó 120 seguimientos; la repetición reconoció los 120 existentes sin modificarlos. Se conservan los 50 registros históricos y 247 registros nuevos inventariados.
 
-Fase 4A comprobada el 24/11/2026: dos jobs observados simultáneamente en Processing sobre 30 contratos; rechazo individual real de uno entre cinco y recuperación manual con una creación y cuatro existentes. Los 297 registros anteriores y 51 archivos de evidencia se conservan; quedan 77 registros nuevos inventariados. La regla temporal de ensayo está inactiva. [Resultados y límites](docs/SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md).
+Solapamiento y rechazo individual comprobados el 24/11/2026: dos jobs observados simultáneamente en Processing sobre 30 contratos; rechazo individual real de uno entre cinco y recuperación manual con una creación y cuatro existentes. Los 297 registros anteriores y 51 archivos de evidencia se conservan; quedan 77 registros nuevos inventariados. La regla temporal de ensayo está inactiva. [Resultados y límites](docs/SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md).
 
-Fase 4B comprobada: reversión completa de un lote con conservación del otro, aborto antes de comenzar y dos recuperaciones manuales que conservan historia. Los 374 registros anteriores y 82 evidencias siguen intactos; quedan 48 nuevos. Las reglas temporales están inactivas y la traza retirada. [Resultados](docs/REVERSION-ABORTO-Y-RECUPERACION.md).
+Reversión, aborto y recuperación comprobados: reversión completa de un lote con conservación del otro, aborto antes de comenzar y dos recuperaciones manuales que conservan historia. Los 374 registros anteriores y 82 evidencias siguen intactos; quedan 48 nuevos. Las reglas temporales están inactivas y la traza retirada. [Resultados](docs/REVERSION-ABORTO-Y-RECUPERACION.md).
 
 Límites aceptados de la demostración: no se acreditan aborto a mitad del procesamiento, errores reales de start/finish, colisión de inserción, cruce de medianoche ni cambio estacional. Estos ensayos no acreditan rendimiento general.
 
@@ -32,7 +32,7 @@ Límites aceptados de la demostración: no se acreditan aborto a mitad del proce
 - Informe Seguimientos de renovación pendientes: Pendiente o En curso y Aplicable=true, incluidos atrasados; agrupación por responsable y orden de vencimiento.
 - Compartición manual de contratos tras transferencias, con revisión explícita de concesiones. No existe sincronización automática de propietarios.
 
-El paquete de aplicación mantiene cuatro objetos, 35 campos y 21 validaciones. La organización conserva además tres reglas de ensayo inactivas, una de fase 4A y dos de fase 4B. Account conserva ReadWrite interno; el permiso comercial solo concede lectura. Los detalles están en [Acceso](docs/ACCESO.md).
+El paquete de aplicación mantiene cuatro objetos, 35 campos y 21 validaciones. La organización conserva además tres reglas de ensayo inactivas, una de rechazo individual y dos de reversión de lote. Account conserva ReadWrite interno; el permiso comercial solo concede lectura. Los detalles están en [Acceso](docs/ACCESO.md).
 
 ## Estructura
 
@@ -41,7 +41,7 @@ El paquete de aplicación mantiene cuatro objetos, 35 campos y 21 validaciones. 
 | manifest/instalacion-v1.xml | Paquete conjunto de 36 miembros; conversión local comprobada, instalación limpia no ejecutada |
 | scripts/cambios-vencimiento-responsable y docs/evidencias-fase-5 | Recorrido de vencimiento/responsable, conservación y permiso temporal retirado |
 | force-app/main/default | Modelo, aplicación estándar, permisos, compartición, informe, cuatro clases Apex y un trigger |
-| manifest/modelo-datos.xml | Modelo declarativo de fase 1B |
+| manifest/modelo-datos.xml | Modelo declarativo de contratos, seguimientos, ejecuciones e incidencias |
 | manifest/verificacion-modelo.xml | Permiso técnico de verificación separado |
 | manifest/gestion-comercial.xml | Gestión comercial |
 | manifest/navegacion-informes.xml | Navegación de Informes |
@@ -66,12 +66,12 @@ La [revisión editorial local](docs/MANTENIMIENTO-EDITORIAL.md) documenta etique
 - [Matriz AC-01 a AC-20 y aceptación con límites](docs/ACEPTACION-V1.md)
 - [Instalación y configuración manual](docs/INSTALACION.md)
 - [Reversión, aborto y recuperación](docs/REVERSION-ABORTO-Y-RECUPERACION.md)
-- [Evidencias de fase 4B](docs/evidencias-fase-4b.json)
+- [Evidencias de reversión, aborto y recuperación](docs/evidencias-fase-4b.json)
 - [Solapamiento, rechazo individual y recuperación](docs/SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md)
-- [Evidencias de fase 4A](docs/evidencias-fase-4a.json)
+- [Evidencias de solapamiento y rechazo individual](docs/evidencias-fase-4a.json)
 - [Procesamiento por lotes y repetición](docs/PROCESAMIENTO-POR-LOTES.md)
 - [Decisiones transaccionales](docs/DECISIONES-PROCESAMIENTO.md)
-- [Evidencias de fase 3](docs/evidencias-fase-3.json)
+- [Evidencias de procesamiento por lotes](docs/evidencias-fase-3.json)
 - [Definición y criterios de aceptación](docs/PROJECT_BRIEF.md)
 - [Modelo de datos](docs/MODELO_DATOS.md)
 - [Estado e historial](docs/STATUS.md)

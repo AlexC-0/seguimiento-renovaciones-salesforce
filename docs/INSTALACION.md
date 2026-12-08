@@ -13,8 +13,8 @@ Se reutilizaron Node 24.13.0 y Salesforce CLI 2.158.7. No es necesario instalar 
 La identificación del destino y la comprobación de su autenticación son pasos manuales previos. El alias histórico `p06-renovaciones-dev` no acredita una sesión vigente ni autoriza su uso en la org compartida. Comprobar alias, organización, usuario previsto y ausencia de colisiones con los nombres API del proyecto antes de desplegar. No reutilizar el alias de demostración ni recibos privados como valores predeterminados. En PowerShell, indicar un alias ya autenticado y autorizado:
 
 ~~~powershell
-$destinoP06 = 'ALIAS_EXPLICITO_DEL_DESTINO_AUTORIZADO'
-sf data query --target-org $destinoP06 --api-version 65.0 --query "SELECT Id, OrganizationType, IsSandbox FROM Organization"
+$destinoRenovaciones = 'ALIAS_EXPLICITO_DEL_DESTINO_AUTORIZADO'
+sf data query --target-org $destinoRenovaciones --api-version 65.0 --query "SELECT Id, OrganizationType, IsSandbox FROM Organization"
 ~~~
 
 Contrastar el identificador devuelto con el destino aprobado antes de continuar. No publicar recibos de autenticación, secretos ni enlaces de acceso. Revisar también la zona horaria del operador: será la referencia de cada lanzamiento, no la zona del equipo local.
@@ -45,13 +45,13 @@ El perfil también contiene referencias estándar a ContractLineItem, QuickText 
 Desde la raíz del proyecto, una vez comprobado el destino y revisado el paquete:
 
 ~~~powershell
-sf project deploy start --target-org $destinoP06 --api-version 65.0 --manifest manifest/instalacion-v1.xml --dry-run --test-level RunSpecifiedTests --tests RenovacionesTest --wait 20
+sf project deploy start --target-org $destinoRenovaciones --api-version 65.0 --manifest manifest/instalacion-v1.xml --dry-run --test-level RunSpecifiedTests --tests RenovacionesTest --wait 20
 ~~~
 
 Revisar el resultado terminal, errores de componentes, pruebas y cobertura exigida por Salesforce. Un tiempo de espera agotado no es un resultado final: consultar el identificador devuelto mediante project deploy report con el mismo destino. No desplegar si la validación falla o los archivos cambian sin nueva validación. Con los mismos archivos validados y autorización para ese destino:
 
 ~~~powershell
-sf project deploy start --target-org $destinoP06 --api-version 65.0 --manifest manifest/instalacion-v1.xml --test-level RunSpecifiedTests --tests RenovacionesTest --wait 20
+sf project deploy start --target-org $destinoRenovaciones --api-version 65.0 --manifest manifest/instalacion-v1.xml --test-level RunSpecifiedTests --tests RenovacionesTest --wait 20
 ~~~
 
 Conservar recibos sanitizados y verificar componentes efectivos. No usar ignore-errors, cambios destructivos ni borrado de datos como procedimiento de instalación. Referencia: [Salesforce CLI project deploy start](https://developer.salesforce.com/docs/platform/salesforce-cli-reference/guide/cli_reference_project_deploy_start.html).
