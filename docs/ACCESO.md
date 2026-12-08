@@ -1,8 +1,31 @@
 # Acceso comercial y reasignación
 
-## Configuración efectiva
+## Etiquetas de la copia local
 
-El perfil P06_BaseComercial no concede CRUD sobre Account ni los objetos P06. Los Permission Sets aportan el acceso funcional. La auditoría de fase 2 incluye el perfil, todas las asignaciones, grupos, función y UserRecordAccess; sus pruebas negativas se ejecutaron con sesiones reales, sin Author Apex ni simulaciones administrativas. La comprobación adicional de fase 3 se delimita más abajo.
+Etiquetas revisadas el 08/12/2026, sin despliegue. Los identificadores API se conservan. Las auditorías y sesiones citadas más abajo corresponden a la configuración histórica; sus recibos no demuestran que estas etiquetas locales estén ya publicadas en una organización.
+
+| Componente | Etiqueta local | Nombre API conservado |
+|---|---|---|
+| Función comercial | Comercial de renovaciones | P06_Comercial |
+| Función de coordinación | Coordinación de renovaciones | P06_Coordinacion |
+| Grupo comercial | Comerciales de renovaciones | P06_Comerciales |
+| Grupo de coordinación | Coordinación de renovaciones | P06_Coordinacion |
+| Grupo de propietarios | Propietarios de registros de renovaciones | P06_Propietarios |
+| Grupo de operadores | Operadores de renovaciones | P06_Operadores |
+| Permiso de reasignación | Reasignar responsables de contratos y seguimientos | P06_Reasignar |
+| Permiso de procesamiento | Procesar renovaciones de contratos | P06_ProcesarRenovaciones |
+| Conjunto comercial | Comercial de renovaciones | P06_Comercial |
+| Conjunto de coordinación | Coordinación comercial de renovaciones | P06_Coordinacion |
+| Conjunto de operador | Operador de renovaciones | P06_OperadorRenovaciones |
+| Conjunto de verificación | Verificación del modelo de renovaciones | P06_VerificacionModelo |
+| Reglas de coordinación | Acceso de coordinación de renovaciones | P06_AccesoCoordinacion |
+| Reglas de operador | Acceso de operador de renovaciones | P06_AccesoOperador |
+
+El perfil P06_BaseComercial y los layouts P06 Gestión mantienen sus nombres técnicos, usados por asignaciones y manifiestos. La aplicación y la carpeta conservan Renovaciones de contratos; el informe conserva Seguimientos de renovación pendientes.
+
+## Configuración y comprobaciones históricas
+
+El perfil P06_BaseComercial no concede CRUD sobre Account ni los objetos de renovaciones. Los Permission Sets aportan el acceso funcional. La auditoría de fase 2 incluye el perfil, todas las asignaciones, grupos, función y UserRecordAccess; sus pruebas negativas se ejecutaron con sesiones reales, sin Author Apex ni simulaciones administrativas. La comprobación adicional de fase 3 se delimita más abajo.
 
 | Objeto | P06_Comercial | P06_Coordinacion |
 |---|---|---|
@@ -36,7 +59,7 @@ Account conserva ReadWrite interno y User conserva Read. No se modificaron sus v
 
 ## Procedimiento de transferencia y compartición
 
-1. Identificar seguimiento, contrato, propietario anterior y nuevo responsable. Verificar que el destino pertenece al ámbito P06 y tiene los permisos comerciales previstos.
+1. Identificar seguimiento, contrato, propietario anterior y nuevo responsable. Verificar que el destino pertenece al ámbito de renovaciones y tiene los permisos comerciales previstos.
 2. Registrar las concesiones manuales actuales y comprobar si el anterior responsable conserva otros seguimientos o la propiedad del contrato.
 3. Desde coordinación, usar Cambiar propietario en el registro. Desactivar Enviar notificación por correo electrónico. La transferencia no modifica estado, notas, identidad ni ejecución.
 4. Después del cambio, conceder Read sobre el contrato a cada responsable de sus seguimientos que lo necesite. Si cambia el propietario del contrato, volver a revisar esas concesiones. Salesforce puede retirar comparticiones manuales al transferir; no se ha cambiado esa política global.
@@ -78,4 +101,4 @@ UserRecordAccess confirma que B puede leer y editar los 120 seguimientos nuevos 
 
 Un contrato nuevo pasó de B a A antes de generar el seguimiento para su fecha alternativa. El seguimiento original conservó B y el nuevo tomó A; la repetición posterior no reasignó ninguno. Se conserva una concesión Manual Read del contrato para B, justificada por su seguimiento anterior. UserRecordAccess confirma lectura del contrato sin edición para B, edición de su propio seguimiento y denegación de lectura del nuevo seguimiento de A. A conserva edición del contrato y del nuevo seguimiento.
 
-La transferencia fue técnica, con concesión temporal exclusiva de P06_Reasignar al operador, retirada junto con su Permission Set al terminar. La comprobación final confirma permisos originales y usuarios/grupos intactos; no se concedieron permisos a las cuentas comerciales ni se usó Login As. Son operaciones técnicas y consultas UserRecordAccess, no acciones de una nueva sesión comercial. [Detalle de fase 5](FASE-5.md), [acceso observado](evidencias-fase-5/05-alternativa-acceso.json) y [restauración](evidencias-fase-5/permiso-restaurado.json).
+La transferencia fue técnica, con concesión temporal dedicada al ensayo histórico de renovaciones_Reasignar al operador, retirada junto con su Permission Set al terminar. La comprobación final confirma permisos originales y usuarios/grupos intactos; no se concedieron permisos a las cuentas comerciales ni se usó Login As. Son operaciones técnicas y consultas UserRecordAccess, no acciones de una nueva sesión comercial. [Detalle de fase 5](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md), [acceso observado](evidencias-fase-5/05-alternativa-acceso.json) y [restauración](evidencias-fase-5/permiso-restaurado.json).

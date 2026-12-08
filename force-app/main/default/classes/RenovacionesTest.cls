@@ -7,20 +7,24 @@ private with sharing class RenovacionesTest {
         for (UserRole rol : [SELECT Id, DeveloperName FROM UserRole WHERE DeveloperName IN ('P06_Comercial', 'P06_Coordinacion')]) {
             roles.put(rol.DeveloperName, rol.Id);
         }
+        Map<String, String> actores = new Map<String, String>{
+            'operador' => 'Operador de procesamiento', 'comerc' => 'Comercial responsable',
+            'sincrud' => 'Autorización sin acceso a objetos', 'sinfls' => 'Guardado del job sin FLS',
+            'sindiag' => 'Contraste sin creación de diagnóstico'};
         List<User> usuarios = new List<User>();
-        for (String alias : new List<String>{'p06op', 'p06com', 'p06solo', 'p06fls', 'p06diag'}) {
-            usuarios.add(new User(Alias = alias, LastName = 'Prueba ' + alias,
+        for (String alias : new List<String>{'operador', 'comerc', 'sincrud', 'sinfls', 'sindiag'}) {
+            usuarios.add(new User(Alias = alias, LastName = actores.get(alias),
                 Email = alias + '@example.invalid', Username = alias + '.' + Crypto.getRandomLong() + '@example.invalid',
                 ProfileId = perfil, TimeZoneSidKey = 'Pacific/Kiritimati', LocaleSidKey = 'es_ES',
                 EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'es',
-                UserRoleId = roles.get(alias == 'p06op' ? 'P06_Coordinacion' : 'P06_Comercial')));
+                UserRoleId = roles.get(alias == 'operador' ? 'P06_Coordinacion' : 'P06_Comercial')));
         }
         insert usuarios;
         Map<String, Id> permisos = new Map<String, Id>();
         for (PermissionSet permiso : [SELECT Id, Name FROM PermissionSet WHERE Name IN ('P06_OperadorRenovaciones', 'P06_Comercial')]) {
             permisos.put(permiso.Name, permiso.Id);
         }
-        PermissionSet incompleto = new PermissionSet(Name = 'P06_PruebaFlsIncompleta', Label = 'P06 Prueba FLS incompleta');
+        PermissionSet incompleto = new PermissionSet(Name = 'PruebaRenovacionesFlsIncompleta', Label = 'Prueba de guardado del job sin FLS');
         insert incompleto;
         insert new SetupEntityAccess(ParentId = incompleto.Id,
             SetupEntityId = [SELECT Id FROM CustomPermission WHERE DeveloperName = 'P06_ProcesarRenovaciones'].Id);
@@ -38,7 +42,7 @@ private with sharing class RenovacionesTest {
         insert campos;
         insert new PermissionSetAssignment(AssigneeId = usuarios[3].Id, PermissionSetId = incompleto.Id);
         // Permiso transitorio: puede cerrar ejecuciones y leer incidencias, pero no crearlas.
-        PermissionSet sinDiagnostico = new PermissionSet(Name = 'P06_PruebaSinDiagnostico', Label = 'P06 Prueba sin creación de incidencia');
+        PermissionSet sinDiagnostico = new PermissionSet(Name = 'PruebaRenovacionesSinDiagnostico', Label = 'Prueba sin creación de diagnóstico');
         insert sinDiagnostico;
         insert new SetupEntityAccess(ParentId = sinDiagnostico.Id,
             SetupEntityId = [SELECT Id FROM CustomPermission WHERE DeveloperName = 'P06_ProcesarRenovaciones'].Id);
@@ -60,7 +64,7 @@ private with sharing class RenovacionesTest {
         }
         insert camposDiagnostico;
         insert new PermissionSetAssignment(AssigneeId = usuarios[4].Id, PermissionSetId = sinDiagnostico.Id);
-        PermissionSet soloPermiso = new PermissionSet(Name = 'P06_PruebaSoloPermiso', Label = 'P06 Prueba solo permiso');
+        PermissionSet soloPermiso = new PermissionSet(Name = 'PruebaRenovacionesSoloPermiso', Label = 'Prueba de autorización sin CRUD');
         insert soloPermiso;
         insert new SetupEntityAccess(ParentId = soloPermiso.Id,
             SetupEntityId = [SELECT Id FROM CustomPermission WHERE DeveloperName = 'P06_ProcesarRenovaciones'].Id);
@@ -78,10 +82,10 @@ private with sharing class RenovacionesTest {
         return Date.valueOf(System.now().format('yyyy-MM-dd', UserInfo.getTimeZone().getID()));
     }
 
-    private static List<ContratoComercial__c> contratos(List<Integer> dias, Date corte) {
-        Account cuenta = new Account(Name = 'P06 Prueba aislada');
+    private static List<ContratoComercial__c> contratos(List<Integer> dias, Date corte, String escenario) {
+        Account cuenta = new Account(Name = 'Prueba de renovaciones: ' + escenario);
         insert as system cuenta;
-        Id responsable = usuario('p06com').Id;
+        Id responsable = usuario('comerc').Id;
         List<ContratoComercial__c> filas = new List<ContratoComercial__c>();
         for (Integer dia : dias) filas.add(new ContratoComercial__c(Cuenta__c = cuenta.Id,
             FechaInicio__c = corte.addDays(-100), FechaVencimiento__c = corte.addDays(dia), Estado__c = 'Activo', OwnerId = responsable));
@@ -105,9 +109,9 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void limitesEstadosCorteYJobReal() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             Date corte = hoy();
-            List<ContratoComercial__c> datos = contratos(new List<Integer>{-1, 0, 30, 31, 3, 4, 10}, corte);
+            List<ContratoComercial__c> datos = contratos(new List<Integer>{-1, 0, 30, 31, 3, 4, 10}, corte, 'Límites y estados de selección');
             datos[4].Estado__c = 'Inactivo';
             datos[5].Estado__c = 'Borrador';
             update as system datos;
@@ -138,7 +142,7 @@ private with sharing class RenovacionesTest {
             Assert.areEqual(3, creados.size());
             for (SeguimientoRenovacion__c fila : creados) {
                 Assert.isTrue(esperados.contains(fila.Contrato__c));
-                Assert.areEqual(usuario('p06com').Id, fila.OwnerId);
+                Assert.areEqual(usuario('comerc').Id, fila.OwnerId);
                 Assert.areEqual('Pendiente', fila.Estado__c);
                 Assert.areEqual(IdentidadRenovacion.clave(fila.Contrato__c, fila.FechaVencimientoCapturada__c), fila.ClaveIdentidad__c);
             }
@@ -152,8 +156,8 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void identidadNormalizadaYAlternativasRechazadas() {
-        System.runAs(usuario('p06op')) {
-            ContratoComercial__c contrato = contratos(new List<Integer>{0}, hoy())[0];
+        System.runAs(usuario('operador')) {
+            ContratoComercial__c contrato = contratos(new List<Integer>{0}, hoy(), 'Identidad canónica')[0];
             EjecucionRenovacion__c origen = ejecucion(hoy());
             Id corto = Id.valueOf(String.valueOf(contrato.Id).left(15));
             String esperada = String.valueOf(contrato.Id) + '|' + String.valueOf(hoy());
@@ -180,12 +184,12 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void repeticionConservaDatosComerciales() {
-        System.runAs(usuario('p06op')) {
-            ContratoComercial__c contrato = contratos(new List<Integer>{5}, hoy())[0];
+        System.runAs(usuario('operador')) {
+            ContratoComercial__c contrato = contratos(new List<Integer>{5}, hoy(), 'Repetición con cierre conservado')[0];
             EjecucionRenovacion__c origen = ejecucion(hoy());
             SeguimientoRenovacion__c anterior = seguimiento(contrato, origen.Id);
             insert as user anterior;
-            System.runAs(usuario('p06com')) {
+            System.runAs(usuario('comerc')) {
                 update as user new SeguimientoRenovacion__c(Id = anterior.Id, Estado__c = 'Cerrado', Notas__c = 'Nota conservada.');
             }
             Test.startTest();
@@ -208,9 +212,9 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void relecturaOmiteCambiosYConservaCorte() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             Date corte = hoy().addDays(-5);
-            List<ContratoComercial__c> datos = contratos(new List<Integer>{0, 1, 2}, corte);
+            List<ContratoComercial__c> datos = contratos(new List<Integer>{0, 1, 2}, corte, 'Relectura con corte fijo');
             EjecucionRenovacion__c origen = ejecucion(corte);
             LoteRenovaciones lote = new LoteRenovaciones(origen.Id, null);
             datos[0].Estado__c = 'Inactivo';
@@ -229,8 +233,8 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void resultadosParcialesEIncidencias() {
-        System.runAs(usuario('p06op')) {
-            List<ContratoComercial__c> datos = contratos(new List<Integer>{0, 1}, hoy());
+        System.runAs(usuario('operador')) {
+            List<ContratoComercial__c> datos = contratos(new List<Integer>{0, 1}, hoy(), 'Rechazo individual');
             EjecucionRenovacion__c origen = ejecucion(hoy());
             SeguimientoRenovacion__c invalido = seguimiento(datos[1], origen.Id);
             invalido.Estado__c = 'Cerrado';
@@ -255,8 +259,8 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void falloDeContadoresRevierteTodoElLote() {
-        System.runAs(usuario('p06op')) {
-            List<ContratoComercial__c> datos = contratos(new List<Integer>{0, 1}, hoy());
+        System.runAs(usuario('operador')) {
+            List<ContratoComercial__c> datos = contratos(new List<Integer>{0, 1}, hoy(), 'Reversión de lote');
             EjecucionRenovacion__c origen = ejecucion(hoy());
             origen.FechaCorte__c = hoy().addDays(1);
             SeguimientoRenovacion__c invalido = seguimiento(datos[1], origen.Id);
@@ -276,8 +280,8 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void duplicadoConfirmadoNoEsFallo() {
-        System.runAs(usuario('p06op')) {
-            ContratoComercial__c contrato = contratos(new List<Integer>{0}, hoy())[0];
+        System.runAs(usuario('operador')) {
+            ContratoComercial__c contrato = contratos(new List<Integer>{0}, hoy(), 'Duplicado confirmado')[0];
             EjecucionRenovacion__c origen = ejecucion(hoy());
             SeguimientoRenovacion__c previo = seguimiento(contrato, origen.Id);
             insert as user previo;
@@ -294,8 +298,8 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void conjuntoVacioNuncaSeleccionaTodos() {
-        System.runAs(usuario('p06op')) {
-            contratos(new List<Integer>{0}, hoy());
+        System.runAs(usuario('operador')) {
+            contratos(new List<Integer>{0}, hoy(), 'Selección vacía');
             Test.startTest();
             Id identificador = ServicioRenovaciones.lanzar(50, new Set<Id>());
             Test.stopTest();
@@ -309,8 +313,8 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void seleccionOrdinariaSinCandidatos() {
-        System.runAs(usuario('p06op')) {
-            contratos(new List<Integer>{-1, 31}, hoy());
+        System.runAs(usuario('operador')) {
+            contratos(new List<Integer>{-1, 31}, hoy(), 'Contratos fuera de ventana');
             Test.startTest();
             Id identificador = ServicioRenovaciones.lanzar(50);
             Test.stopTest();
@@ -322,8 +326,8 @@ private with sharing class RenovacionesTest {
     @IsTest
     static void autorizacionEnTodosLosPuntosDeEntrada() {
         LoteRenovaciones lote;
-        System.runAs(usuario('p06op')) { lote = new LoteRenovaciones(ejecucion(hoy()).Id, null); }
-        System.runAs(usuario('p06com')) {
+        System.runAs(usuario('operador')) { lote = new LoteRenovaciones(ejecucion(hoy()).Id, null); }
+        System.runAs(usuario('comerc')) {
             Integer denegaciones = 0;
             try { ServicioRenovaciones.lanzar(50); } catch (ServicioRenovaciones.AccesoDenegadoException e) { denegaciones++; }
             try { new LoteRenovaciones(null, null); } catch (ServicioRenovaciones.AccesoDenegadoException e) { denegaciones++; }
@@ -337,7 +341,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void permisoPersonalizadoNoSustituyeCrud() {
-        System.runAs(usuario('p06solo')) {
+        System.runAs(usuario('sincrud')) {
             Assert.isTrue(FeatureManagement.checkPermission('P06_ProcesarRenovaciones'));
             Boolean rechazado = false;
             try { ServicioRenovaciones.lanzar(50); } catch (ServicioRenovaciones.AccesoDenegadoException e) { rechazado = true; }
@@ -348,7 +352,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void entradasInvalidasYSaneamiento() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             Integer errores = 0;
             for (Integer tamanio : new List<Integer>{0, 201, null}) {
                 try { ServicioRenovaciones.lanzar(tamanio); } catch (IllegalArgumentException e) { errores++; }
@@ -371,7 +375,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void falloAlGuardarJobRevierteEjecucionYCola() {
-        System.runAs(usuario('p06fls')) {
+        System.runAs(usuario('sinfls')) {
             Assert.isTrue(EjecucionRenovacion__c.AsyncApexJobId__c.getDescribe().isAccessible());
             Assert.isFalse(EjecucionRenovacion__c.AsyncApexJobId__c.getDescribe().isUpdateable());
             Boolean fallo = false;
@@ -387,7 +391,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void contrasteDetectaCierreIncoherenteSinInventarResultados() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             Test.startTest();
             Id identificador = ServicioRenovaciones.lanzar(50, new Set<Id>());
             Test.stopTest();
@@ -436,7 +440,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void marcaPreviaNoSustituyeDiagnostico() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             EjecucionRenovacion__c e = cierreIncompleto();
             List<Decimal> confirmados = individuales(e);
             update as user new EjecucionRenovacion__c(Id = e.Id, Estado__c = 'Fallida',
@@ -461,7 +465,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void resumenControladoRecuperaLotesYConservaHistoria() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             EjecucionRenovacion__c e = cierreIncompleto();
             List<Decimal> confirmados = individuales(e);
             AsyncApexJob observado = observacionControlada(e, 'Completed', 2, 3, 3, 'Fallo controlado de lote');
@@ -499,7 +503,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void estadosAmbiguosNoInventanLotes() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             EjecucionRenovacion__c e = cierreIncompleto();
             List<Decimal> confirmados = individuales(e);
             for (String estado : new List<String>{'Failed', 'Aborted', 'Completed'}) {
@@ -524,7 +528,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void finishControladoDejaDiagnosticoAntesDelContraste() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             EjecucionRenovacion__c e = cierreIncompleto();
             List<Decimal> confirmados = individuales(e);
             ServicioRenovaciones.aplicarEstadoTrabajo(e,
@@ -544,7 +548,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void contrasteNoCierraTrabajosActivos() {
-        System.runAs(usuario('p06op')) {
+        System.runAs(usuario('operador')) {
             Test.startTest();
             Id identificador = ServicioRenovaciones.lanzar(50, new Set<Id>());
             ServicioRenovaciones.contrastar(identificador);
@@ -568,7 +572,7 @@ private with sharing class RenovacionesTest {
 
     @IsTest
     static void diagnosticoNoPersistidoRevierteActualizacion() {
-        System.runAs(usuario('p06diag')) {
+        System.runAs(usuario('sindiag')) {
             EjecucionRenovacion__c e = ejecucion(hoy());
             Test.startTest();
             Id real = Database.executeBatch(new LoteRenovaciones(e.Id, new Set<Id>()), 50);

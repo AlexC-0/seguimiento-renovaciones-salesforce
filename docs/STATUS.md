@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fecha: 24/11/2026.
+Estado de aceptación: 24/11/2026. Revisión editorial local: 08/12/2026.
 
 ## Cierre de V1
 
@@ -8,7 +8,11 @@ V1 cerrada y aceptada el 24/11/2026 dentro del alcance demostrado, con límites 
 
 La decisión sustituye la aceptación pendiente de fase 5 y mantiene las coberturas parciales como tales. Se conservan 432 registros de negocio y una compartición manual adicional según los inventarios históricos. No se han consultado de nuevo en Salesforce para registrar el cierre.
 
-El cierre es documental; su publicación es un paso separado y no tiene un hash de commit atribuido aquí. No se modifican código, metadatos, permisos, datos o configuración. Los límites aceptados no constituyen tareas automáticas; cualquier ampliación u operación posterior requiere un nuevo alcance explícito.
+El cierre documental se publicó en 184d17228c338586c78aef2432f3380ff848b22d. Aquel cierre no modificó código, metadatos, permisos, datos o configuración. Los límites aceptados no constituyen tareas automáticas; cualquier ampliación u operación posterior requiere un nuevo alcance explícito.
+
+## Mantenimiento editorial local
+
+Etiquetas y mensajes funcionales, nombres de muestras y rutas revisados localmente. Identificadores API, lógica de procesamiento, concesiones e historia de aceptación conservados. No se ha accedido a Salesforce ni desplegado estos cambios. La [revisión editorial](MANTENIMIENTO-EDITORIAL.md) detalla compatibilidad, inventario y comprobaciones locales.
 
 ## Historial de fases
 
@@ -22,7 +26,7 @@ Se retiraron la asignación y el Permission Set temporal de reasignación de la 
 
 Sin defecto nuevo ni cambio de aplicación. Matriz AC-01 a AC-20 consolidada, uso actualizado, guía de instalación y manifiesto de 36 miembros. Conversión local completa de 42 archivos; instalación limpia y validación remota del paquete conjunto no ejecutadas. Los 20/20 Apex siguen siendo evidencia de la revisión de fase 3; no se repitió esa batería ni los ensayos de fase 4B.
 
-V1 permanece abierta. [Resultados y comprobaciones](FASE-5.md), [evidencias](evidencias-fase-5.json) y [decisiones de aceptación pendientes](ACEPTACION-V1.md). La preparación del cierre no equivale a aceptación ni publicación; staging, commit y push son manuales.
+V1 permanece abierta. [Resultados y comprobaciones](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md), [evidencias](evidencias-fase-5.json) y [decisiones de aceptación pendientes](ACEPTACION-V1.md). La preparación del cierre no equivale a aceptación ni publicación; staging, commit y push son manuales.
 
 ## Fase 4B
 
@@ -32,7 +36,7 @@ La recuperación manual creó cinco ausentes y reconoció cinco existentes sin c
 
 Configuración final: dos reglas F4B inactivas verificadas, regla F4A inactiva, traza y nivel temporales retirados; Login As=false y usuarios/permisos comerciales intactos. Conservación: 374 registros anteriores, 48 nuevos y 82 evidencias históricas. Informe y SOQL técnico: 179 IDs, 19 nuevos incluidos y uno cerrado excluido.
 
-Cuatro regresiones locales del observador correctas; sin cambios de aplicación ni nueva batería Apex. V1 abierta. Aborto a mitad del procesamiento, errores de start/finish, colisión de inserción y casos temporales siguen sin evidencia real. [Resultados de fase 4B](FASE-4B.md) y [evidencias](evidencias-fase-4b.json).
+Cuatro regresiones locales del observador correctas; sin cambios de aplicación ni nueva batería Apex. V1 abierta. Aborto a mitad del procesamiento, errores de start/finish, colisión de inserción y casos temporales siguen sin evidencia real. [Resultados de fase 4B](REVERSION-ABORTO-Y-RECUPERACION.md) y [evidencias](evidencias-fase-4b.json).
 
 ## Fase 4A
 
@@ -44,7 +48,7 @@ Conservación final: 297 registros anteriores sin cambios persistidos, 77 nuevos
 
 Sin cambios ni despliegue de aplicación. Se corrigieron observación y empaquetado de los procedimientos del ensayo; tres regresiones Node correctas. Se conservan el fallo de compilación inicial, dos validaciones de empaquetado rechazadas y la comprobación prematura de cierre. Las validaciones y despliegues finales de la única regla temporal terminaron Succeeded; su estado final es inactiva, no ausencia.
 
-V1 sigue abierta. Colisión de inserción, abortos, reversión total de lote y recuperación posterior, medianoche y cambio estacional permanecen fuera de la evidencia real obtenida. [Detalle de fase 4A](FASE-4A.md) y [evidencias](evidencias-fase-4a.json).
+V1 sigue abierta. Colisión de inserción, abortos, reversión total de lote y recuperación posterior, medianoche y cambio estacional permanecen fuera de la evidencia real obtenida. [Detalle de fase 4A](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md) y [evidencias](evidencias-fase-4a.json).
 
 ## Revisión acotada de fase 3
 
@@ -54,7 +58,7 @@ finish y contrastar comparten diagnóstico atómico, incluso con reconciliación
 
 Validación 0Afg700000L6u8HCAR y despliegue 0Afg700000L6huECAR terminados Succeeded: tres clases y 20/20 pruebas. Fuentes remotas contrastadas después del despliegue. Conservación: 297/297 registros, 47/47 archivos históricos de evidencia y asignaciones comerciales intactas. Cero jobs Batch persistentes nuevos; Login As=false. La primera validación registró 19/20 por una aserción del tipo de excepción CRUD; su recibo se conserva separado.
 
-Los estados adversos de las regresiones son observaciones controladas en memoria, vinculadas a jobs reales de prueba sin fallos. No se ejecutaron ensayos reales de solapamiento, aborto o recuperación, ni se relanzaron demostraciones. V1 sigue abierta. Véanse [REVISION-FASE-3.md](REVISION-FASE-3.md) y [comprobacion-final.json](evidencias-revision-fase-3/comprobacion-final.json).
+Los estados adversos de las regresiones son observaciones controladas en memoria, vinculadas a jobs reales de prueba sin fallos. No se ejecutaron ensayos reales de solapamiento, aborto o recuperación, ni se relanzaron demostraciones. V1 sigue abierta. Véanse [DIAGNOSTICO-Y-TRAZABILIDAD.md](DIAGNOSTICO-Y-TRAZABILIDAD.md) y [comprobacion-final.json](evidencias-revision-fase-3/comprobacion-final.json).
 
 ## Situación al cierre inicial de fase 3
 
@@ -64,7 +68,7 @@ Dos jobs reales completaron tres lotes cada uno: 707g700001DKOHsAAP creó 120 se
 
 Informe y SOQL coinciden en 126 registros, incluidos 119 nuevos y excluido el nuevo cerrado. Consulta realizada con la cuenta técnica y su perfil administrativo previo; UserRecordAccess confirma acceso de A y B a los 120 seguimientos y contratos. No se repitieron sesiones comerciales ni se habilitó Login As. Se conservan las asignaciones de A/B, los 50 fixtures y 34 archivos históricos de evidencia. Quedan 247 registros nuevos inventariados.
 
-V1 no está cerrada. Solapamiento real, interrupciones y recuperación adversa son el siguiente alcance. El contraste manual normal está ejecutado; la detección de cierre incoherente y rollback se ensayan en pruebas unitarias, sin presentarlos como incidentes reales recuperados. Véanse [FASE-3.md](FASE-3.md) y [evidencias-fase-3.json](evidencias-fase-3.json).
+V1 no está cerrada. Solapamiento real, interrupciones y recuperación adversa son el siguiente alcance. El contraste manual normal está ejecutado; la detección de cierre incoherente y rollback se ensayan en pruebas unitarias, sin presentarlos como incidentes reales recuperados. Véanse [PROCESAMIENTO-POR-LOTES.md](PROCESAMIENTO-POR-LOTES.md) y [evidencias-fase-3.json](evidencias-fase-3.json).
 
 ## Situación al cierre de fase 2
 
@@ -72,11 +76,11 @@ Fase 2 completada sobre f779561036541b29e03fbf8f41e851c49bbea7c9. Aplicación Li
 
 Resultado: 70 comprobaciones API agrupadas correctas, creación de contrato adicional, cuatro comprobaciones de interfaz y contrastes de informe en las mismas sesiones. Se conservan 19 fixtures históricos sin cambios y 31 nuevos. Login As está restaurado a false. La función de coordinación y el permiso comercial se probaron con asignaciones separadas.
 
-Los [resultados de fase 2](FASE-2.md), la [matriz de acceso](ACCESO.md) y las [evidencias](evidencias-fase-2.json) delimitan el alcance. Al cierre de fase 2 no había Batch, servicio de lanzamiento, generación canónica ni contraste de reconciliación. La fase 3 incorpora ese procesamiento con los límites indicados arriba.
+Los [resultados de fase 2](GESTION-COMERCIAL.md), la [matriz de acceso](ACCESO.md) y las [evidencias](evidencias-fase-2.json) delimitan el alcance. Al cierre de fase 2 no había Batch, servicio de lanzamiento, generación canónica ni contraste de reconciliación. La fase 3 incorpora ese procesamiento con los límites indicados arriba.
 
 ## Situación al cierre de fase 1B
 
-Fase 1B completada sobre la referencia publicada 3c6341eff29d9faee09c8d248f516377de45029d. Destino exclusivo P06 verificado como Developer Edition, API 65.0, sin colisiones iniciales con los cuatro objetos del modelo.
+Fase 1B completada sobre la referencia publicada 3c6341eff29d9faee09c8d248f516377de45029d. Destino dedicado del ensayo histórico de renovaciones verificado como Developer Edition, API 65.0, sin colisiones iniciales con los cuatro objetos del modelo.
 
 El modelo está aplicado: cuatro objetos, 35 campos y 19 validaciones. Se han ejecutado 117 comprobaciones correctas mediante cuatro bloques de Apex anónimo y se conservan 19 fixtures. La matriz de acceso comercial y el procesamiento siguen pendientes; esta fase no completa toda la funcionalidad de V1.
 
@@ -164,7 +168,7 @@ Las ejecuciones son fixtures Encolada, sin AsyncApexJobId ni resultados inventad
 
 ## Evidencias y límites
 
-El [procedimiento](FASE-1B.md), el [registro agregado](evidencias-fase-1b.json) y los JSON de [conservación](evidencias-fase-1b/conservacion.json) contienen resultados e inventarios. No se publican tokens, credenciales, usuarios reales, direcciones de instancia ni logs completos.
+El [procedimiento](COMPROBACION-MODELO.md), el [registro agregado](evidencias-fase-1b.json) y los JSON de [conservación](evidencias-fase-1b/conservacion.json) contienen resultados e inventarios. No se publican tokens, credenciales, usuarios reales, direcciones de instancia ni logs completos.
 
 La clave única solo acredita rechazo de una clave exacta duplicada. No demuestra generación canónica, idempotencia integral ni solapamiento. Las comprobaciones con la cuenta técnica no acreditan la matriz comercial, las transferencias ni la protección completa frente a eliminación. La inmutabilidad de AsyncApexJobId una vez asignado no se prueba mediante identificadores ficticios.
 
@@ -172,4 +176,4 @@ Las comprobaciones locales finales cubren sintaxis de scripts, XML, enlaces, coh
 
 ## Trabajo posterior al cierre de fase 1B
 
-La gestión comercial y el acceso se completaron en fase 2. La fase 3 incorpora Batch, lanzamiento e identificación de incertidumbre mediante contraste manual. Programación e integración permanecen fuera del alcance. La cobertura actual figura en PROJECT_BRIEF.md y FASE-3.md; las comprobaciones declarativas históricas no sustituyen la aceptación integral.
+La gestión comercial y el acceso se completaron en fase 2. La fase 3 incorpora Batch, lanzamiento e identificación de incertidumbre mediante contraste manual. Programación e integración permanecen fuera del alcance. La cobertura actual figura en PROJECT_BRIEF.md y PROCESAMIENTO-POR-LOTES.md; las comprobaciones declarativas históricas no sustituyen la aceptación integral.

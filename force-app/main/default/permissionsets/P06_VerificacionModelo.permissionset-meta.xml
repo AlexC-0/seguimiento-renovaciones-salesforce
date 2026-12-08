@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Acceso a once campos P06 para comprobar el modelo con la cuenta técnica. Sin permisos de sistema, objetos ni eliminación. No constituye un rol comercial.</description>
+    <description>Acceso a once campos del modelo de renovaciones para comprobar el modelo con la cuenta técnica. Sin permisos de sistema, objetos ni eliminación. No constituye un rol comercial.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>EjecucionRenovacion__c.AsyncApexJobId__c</field>
@@ -56,5 +56,5 @@
         <field>SeguimientoRenovacion__c.Notas__c</field>
         <readable>true</readable>
     </fieldPermissions>
-    <label>P06 Verificación del modelo</label>
+    <label>Verificación del modelo de renovaciones</label>
 </PermissionSet>

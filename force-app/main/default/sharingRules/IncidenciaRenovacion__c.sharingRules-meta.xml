@@ -3,14 +3,14 @@
     <sharingOwnerRules>
         <fullName>P06_AccesoCoordinacion</fullName>
         <accessLevel>Read</accessLevel>
-        <label>P06 Acceso de coordinación</label>
+        <label>Acceso de coordinación de renovaciones</label>
         <sharedFrom><group>P06_Propietarios</group></sharedFrom>
         <sharedTo><group>P06_Coordinacion</group></sharedTo>
     </sharingOwnerRules>
     <sharingOwnerRules>
         <fullName>P06_AccesoOperador</fullName>
         <accessLevel>Read</accessLevel>
-        <label>P06 Acceso de operador</label>
+        <label>Acceso de operador de renovaciones</label>
         <sharedFrom><group>P06_Propietarios</group></sharedFrom>
         <sharedTo><group>P06_Operadores</group></sharedTo>
     </sharingOwnerRules>

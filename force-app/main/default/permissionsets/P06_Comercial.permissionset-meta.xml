@@ -5,7 +5,7 @@
     <fieldPermissions><editable>true</editable><field>SeguimientoRenovacion__c.Notas__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>SeguimientoRenovacion__c.Aplicable__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>SeguimientoRenovacion__c.DiasRestantes__c</field><readable>true</readable></fieldPermissions>
-    <label>P06 Comercial</label>
+    <label>Comercial de renovaciones</label>
     <objectPermissions>
     <allowCreate>false</allowCreate>
     <allowDelete>false</allowDelete>

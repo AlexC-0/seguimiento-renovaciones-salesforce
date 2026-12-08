@@ -1,10 +1,10 @@
-# P06 — Seguimiento de renovaciones
+# Seguimiento de renovaciones
 
 ## Estado vigente: V1 cerrada
 
-Aceptación del 24/11/2026 como demostración técnica sobre la referencia revisada 4af11abf473f0d1d7443e5539174c301f58e7d18. V1 cerrada y aceptada dentro del alcance demostrado, con límites de verificación documentados; sin implantación productiva ni datos reales. Ver [CIERRE-V1](docs/CIERRE-V1.md) y [ACEPTACION-V1](docs/ACEPTACION-V1.md). La referencia técnica no es el futuro commit documental de cierre.
+Aceptación del 24/11/2026 como demostración técnica sobre la referencia revisada 4af11abf473f0d1d7443e5539174c301f58e7d18. V1 cerrada y aceptada dentro del alcance demostrado, con límites de verificación documentados; sin implantación productiva ni datos reales. Ver [CIERRE-V1](docs/CIERRE-V1.md) y [ACEPTACION-V1](docs/ACEPTACION-V1.md). El cierre documental se publicó en 184d17228c338586c78aef2432f3380ff848b22d, separado de la referencia técnica.
 
-El alcance vigente es exclusivamente documental. No acceder a Salesforce, ejecutar pruebas o demostraciones ni modificar código, metadatos, permisos, datos o configuración. Conservar los inventarios de 432 registros de negocio y una compartición manual adicional. No ejecutar staging, commits, push, etiquetas, releases ni equivalentes; la publicación es manual.
+El cierre publicado fue exclusivamente documental. Cualquier mantenimiento posterior requiere un encargo explícito que delimite sus cambios y comprobaciones. El cierre y sus antecedentes no autorizan acceso a Salesforce, pruebas remotas, demostraciones ni cambios en una organización. Conservar los inventarios de 432 registros de negocio y una compartición manual adicional. No ejecutar staging, commits, push, etiquetas, releases ni equivalentes; la publicación es manual.
 
 Los límites aceptados no son tareas pendientes automáticas. Ampliaciones, nuevos ensayos, instalaciones y operaciones posteriores requieren un nuevo alcance explícito. Las autorizaciones de fases anteriores son antecedentes cerrados y no habilitan actuaciones nuevas. Conservar los documentos y JSON históricos, incluidos intentos fallidos y estados de aceptación anteriores; prevalece este estado vigente.
 
@@ -24,17 +24,17 @@ No delegar tareas. No atribuir éxito a pruebas no ejecutadas. Distinguir inspec
 
 ## Antecedente: estado comprobado de fase 3
 
-Lanzamiento manual, Batch, identidad canónica y contraste implementados. Validación 0Afg700000L0MUHCA3 y despliegue 0Afg700000L0NQLCA3: 14/14 Apex. Dos jobs consecutivos, tres lotes cada uno: 120 creados y luego 120 existentes sin cambios. Se conservan 50 registros históricos, 34 archivos históricos y 247 registros nuevos. Ver docs/FASE-3.md. Login As=false, asignaciones comerciales intactas. No presentar repetición como solapamiento ni cerrar V1; fallos adversos y recuperación corresponden a otro alcance.
+Lanzamiento manual, Batch, identidad canónica y contraste implementados. Validación 0Afg700000L0MUHCA3 y despliegue 0Afg700000L0NQLCA3: 14/14 Apex. Dos jobs consecutivos, tres lotes cada uno: 120 creados y luego 120 existentes sin cambios. Se conservan 50 registros históricos, 34 archivos históricos y 247 registros nuevos. Ver docs/PROCESAMIENTO-POR-LOTES.md. Login As=false, asignaciones comerciales intactas. No presentar repetición como solapamiento ni cerrar V1; fallos adversos y recuperación corresponden a otro alcance.
 
 ## Estado histórico de fase 2
 
-Fase 2 completada: gestión comercial estándar, acceso por función, compartición e informe comprobados; 19 fixtures históricos y 31 nuevos conservados. Ver docs/FASE-2.md y docs/ACCESO.md. Login As restaurado a false y conexión temporal de navegador detenida. Las autorizaciones temporales de esta comprobación están cerradas; no son tareas pendientes. No iniciar el procesamiento de fases posteriores sin un nuevo encargo.
+Fase 2 completada: gestión comercial estándar, acceso por función, compartición e informe comprobados; 19 fixtures históricos y 31 nuevos conservados. Ver docs/GESTION-COMERCIAL.md y docs/ACCESO.md. Login As restaurado a false y conexión temporal de navegador detenida. Las autorizaciones temporales de esta comprobación están cerradas; no son tareas pendientes. No iniciar el procesamiento de fases posteriores sin un nuevo encargo.
 
 ## Antecedente: alcance de fase 5
 
 Validación funcional de cambios de vencimiento y responsable, matriz AC-01 a AC-20 y preparación documental del cierre sobre 69622d3013fbc77fc69877dcadddfde3dbae6be2. Destino exclusivo p06-renovaciones-dev, API 65.0; conservar los 422 registros y todas las evidencias previas. Usar dos contratos nuevos con filtros explícitos; no repetir ensayos adversos históricos ni instalación limpia.
 
-Mantener inactivas las tres reglas de ensayo anteriores y no activar Login As o trazas. Reasignación técnica autorizada mediante concesión temporal exclusiva de P06_Reasignar al operador existente; validar su componente fuera del paquete de aplicación, retirar asignación y componente al terminar y verificar permisos originales. No alterar usuarios ficticios, roles, perfiles o grupos. Comparticiones manuales solo para los contratos nuevos.
+Mantener inactivas las tres reglas de ensayo anteriores y no activar Login As o trazas. Reasignación técnica autorizada mediante concesión temporal dedicada al ensayo histórico de renovaciones_Reasignar al operador existente; validar su componente fuera del paquete de aplicación, retirar asignación y componente al terminar y verificar permisos originales. No alterar usuarios ficticios, roles, perfiles o grupos. Comparticiones manuales solo para los contratos nuevos.
 
 Separar preparación técnica, UserRecordAccess y sesiones comerciales. Documentar cobertura parcial y decisiones de aceptación pendientes sin rebajar criterios ni cerrar V1. No ejecutar staging, commit, push ni equivalentes; la publicación es manual.
 
@@ -48,7 +48,7 @@ No modificar usuarios, permisos comerciales, configuración global ni Login As. 
 
 ## Resultado de fase 4B
 
-Reversión real de execute por auditoría rechazada, con otro lote confirmado, y aborto antes de comenzar comprobados. Recuperaciones manuales: cinco creados y cinco existentes tras rollback; diez creados tras aborto. Conservar 374 registros anteriores, 48 nuevos y todas las evidencias; no reactivar ni repetir ensayos cerrados. Reglas F4B y F4A inactivas, TraceFlag/DebugLevel propios retirados. Dos historias adversas conservan diagnóstico y reconciliación; informe técnico con 179 IDs. Sin cambios de aplicación; cuatro regresiones del observador correctas. Ver docs/FASE-4B.md. V1 abierta; otros escenarios requieren nuevo alcance.
+Reversión real de execute por auditoría rechazada, con otro lote confirmado, y aborto antes de comenzar comprobados. Recuperaciones manuales: cinco creados y cinco existentes tras rollback; diez creados tras aborto. Conservar 374 registros anteriores, 48 nuevos y todas las evidencias; no reactivar ni repetir ensayos cerrados. Reglas F4B y F4A inactivas, TraceFlag/DebugLevel propios retirados. Dos historias adversas conservan diagnóstico y reconciliación; informe técnico con 179 IDs. Sin cambios de aplicación; cuatro regresiones del observador correctas. Ver docs/REVERSION-ABORTO-Y-RECUPERACION.md. V1 abierta; otros escenarios requieren nuevo alcance.
 
 ## Antecedente: alcance de fase 4A
 
@@ -60,11 +60,11 @@ No cambiar usuarios, permisos comerciales, configuración global o Login As. No 
 
 ## Resultado de fase 4A
 
-Comprobados dos jobs con Processing observado sobre 30 contratos, un rechazo individual entre cinco y recuperación por nueva ejecución con un creado y cuatro existentes. Conservar los 297 registros anteriores, los 77 nuevos y todas las evidencias, incluidos intentos no satisfactorios. La regla P06_F4A_RechazoAcotado queda inactiva, fuera del paquete de aplicación. No reactivarla ni relanzar estos ensayos por inercia. Informe técnico y SOQL: 160 IDs coincidentes; Login As=false. No se modificó la aplicación; tres regresiones del observador correctas. Ver docs/FASE-4A.md. Colisión de inserción, abortos, reversión total de lotes y casos temporales siguen sin evidencia real; V1 abierta.
+Comprobados dos jobs con Processing observado sobre 30 contratos, un rechazo individual entre cinco y recuperación por nueva ejecución con un creado y cuatro existentes. Conservar los 297 registros anteriores, los 77 nuevos y todas las evidencias, incluidos intentos no satisfactorios. La regla P06_F4A_RechazoAcotado queda inactiva, fuera del paquete de aplicación. No reactivarla ni relanzar estos ensayos por inercia. Informe técnico y SOQL: 160 IDs coincidentes; Login As=false. No se modificó la aplicación; tres regresiones del observador correctas. Ver docs/SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md. Colisión de inserción, abortos, reversión total de lotes y casos temporales siguen sin evidencia real; V1 abierta.
 
 ## Antecedente: revisión acotada de fase 3
 
-Revisión sobre 31528e267a3f2d65ba41015dc1ef9a5838c56195. Resolver trazabilidad de fuentes y diagnóstico de reconciliación. Conservar los 50 registros históricos, los 247 de fase 3 y todas sus evidencias. No relanzar demostraciones, iniciar ensayos reales de fase 4, habilitar Login As, ampliar permisos ni crear usuarios persistentes. Validar y desplegar únicamente las clases corregidas con manifest/revision-fase-3.xml. Ver docs/REVISION-FASE-3.md.
+Revisión sobre 31528e267a3f2d65ba41015dc1ef9a5838c56195. Resolver trazabilidad de fuentes y diagnóstico de reconciliación. Conservar los 50 registros históricos, los 247 de fase 3 y todas sus evidencias. No relanzar demostraciones, iniciar ensayos reales de fase 4, habilitar Login As, ampliar permisos ni crear usuarios persistentes. Validar y desplegar únicamente las clases corregidas con manifest/diagnostico-reconciliacion.xml. Ver docs/DIAGNOSTICO-Y-TRAZABILIDAD.md.
 
 ## Alcance histórico de fase 3
 
@@ -88,4 +88,4 @@ Los títulos propuestos de commit seguirán el formato `tipo: descripción`, sin
 
 Recorrido real completado con dos contratos nuevos y tres jobs: dos creaciones originales, dos alternativas y dos existentes sin nuevas creaciones al restaurar. No se reabrió el cerrado ni se modificaron notas, propietario u origen de seguimientos existentes. Transferencia técnica B a A y compartición Manual Read para B comprobadas; no atribuirlas a una sesión comercial nueva. P06_F5_ReasignacionTemporal y su asignación retirados, permiso efectivo original restaurado.
 
-Conservar los 422 registros anteriores, diez nuevos, una compartición justificada y 133 evidencias previas. No repetir los scripts de ensayo ni reactivar reglas o permisos temporales. Aplicación sin cambios, tres reglas F4A/F4B inactivas, Login As=false. Matriz AC-01 a AC-20 en docs/ACEPTACION-V1.md, resultados en docs/FASE-5.md y guía en docs/INSTALACION.md. Manifiesto conjunto revisado y convertido localmente; instalación limpia no ejecutada. V1 sigue abierta y requiere decisiones posteriores de aceptación. No ejecutar staging, commit ni push.
+Conservar los 422 registros anteriores, diez nuevos, una compartición justificada y 133 evidencias previas. No repetir los scripts de ensayo ni reactivar reglas o permisos temporales. Aplicación sin cambios, tres reglas F4A/F4B inactivas, Login As=false. Matriz AC-01 a AC-20 en docs/ACEPTACION-V1.md, resultados en docs/CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md y guía en docs/INSTALACION.md. Manifiesto conjunto revisado y convertido localmente; instalación limpia no ejecutada. V1 sigue abierta y requiere decisiones posteriores de aceptación. No ejecutar staging, commit ni push.

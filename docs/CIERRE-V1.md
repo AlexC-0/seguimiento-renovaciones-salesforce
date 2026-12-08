@@ -6,7 +6,7 @@ Referencia técnica revisada: **4af11abf473f0d1d7443e5539174c301f58e7d18**.
 
 **V1 cerrada y aceptada dentro del alcance demostrado, con límites de verificación documentados. Sin implantación productiva ni datos reales.**
 
-La aceptación corresponde a una demostración técnica de seguimiento de renovaciones de contratos en Salesforce. Sustituye la decisión pendiente al terminar fase 5; no equivale a haber superado íntegramente todos los escenarios de prueba. La referencia anterior identifica la versión técnica revisada, no el futuro commit de cierre documental. La publicación del cierre es un paso separado.
+La aceptación corresponde a una demostración técnica de seguimiento de renovaciones de contratos en Salesforce. Sustituye la decisión pendiente al terminar fase 5; no equivale a haber superado íntegramente todos los escenarios de prueba. La referencia anterior identifica la versión técnica revisada, distinta del cierre documental publicado en `184d17228c338586c78aef2432f3380ff848b22d`.
 
 ## Objetivo y funcionalidades entregadas
 
@@ -28,13 +28,13 @@ Los resultados siguientes proceden de sus fases originales. El cierre documental
 
 | Ámbito | Evidencia y resultado acreditado |
 |---|---|
-| Modelo declarativo | [Fase 1B](FASE-1B.md) y [resultados](evidencias-fase-1b.json): 117 comprobaciones correctas; intentos anteriores conservados |
-| Gestión y acceso comercial | [Fase 2](FASE-2.md) y [resultados](evidencias-fase-2.json): sesiones comerciales y de coordinación, denegaciones ordinarias, compartición e informe |
-| Procesamiento y repetición | [Fase 3](FASE-3.md) y [resultados](evidencias-fase-3.json): 120 creaciones y 120 existentes en dos jobs de tres lotes, sin sobrescritura |
-| Regresiones y diagnóstico | [Revisión de fase 3](REVISION-FASE-3.md) y [comprobación final](evidencias-revision-fase-3/comprobacion-final.json): 20/20 pruebas Apex y fuentes contrastadas en esa revisión |
-| Solapamiento y rechazo individual | [Fase 4A](FASE-4A.md) y [resultados](evidencias-fase-4a.json): dos Processing observados sobre 30 contratos; cuatro creaciones y un rechazo, seguidos de recuperación de uno y reconocimiento de cuatro |
-| Reversión, aborto y recuperación | [Fase 4B](FASE-4B.md), [prueba de lote](evidencias-fase-4b/reversion-prueba-lotes.json) y [resultados](evidencias-fase-4b.json): execute revertido con otro lote conservado; aborto previo al inicio; recuperaciones manuales sin borrar historia |
-| Vencimiento y responsable | [Fase 5](FASE-5.md) y [recorrido final](evidencias-fase-5/recorrido-final.json): tres jobs con creaciones 2, 2 y 0, y dos existentes al restaurar; cerrado no reabierto y propietarios anteriores conservados |
+| Modelo declarativo | [Fase 1B](COMPROBACION-MODELO.md) y [resultados](evidencias-fase-1b.json): 117 comprobaciones correctas; intentos anteriores conservados |
+| Gestión y acceso comercial | [Fase 2](GESTION-COMERCIAL.md) y [resultados](evidencias-fase-2.json): sesiones comerciales y de coordinación, denegaciones ordinarias, compartición e informe |
+| Procesamiento y repetición | [Fase 3](PROCESAMIENTO-POR-LOTES.md) y [resultados](evidencias-fase-3.json): 120 creaciones y 120 existentes en dos jobs de tres lotes, sin sobrescritura |
+| Regresiones y diagnóstico | [Revisión de fase 3](DIAGNOSTICO-Y-TRAZABILIDAD.md) y [comprobación final](evidencias-revision-fase-3/comprobacion-final.json): 20/20 pruebas Apex y fuentes contrastadas en esa revisión |
+| Solapamiento y rechazo individual | [Fase 4A](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md) y [resultados](evidencias-fase-4a.json): dos Processing observados sobre 30 contratos; cuatro creaciones y un rechazo, seguidos de recuperación de uno y reconocimiento de cuatro |
+| Reversión, aborto y recuperación | [Fase 4B](REVERSION-ABORTO-Y-RECUPERACION.md), [prueba de lote](evidencias-fase-4b/reversion-prueba-lotes.json) y [resultados](evidencias-fase-4b.json): execute revertido con otro lote conservado; aborto previo al inicio; recuperaciones manuales sin borrar historia |
+| Vencimiento y responsable | [Fase 5](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md) y [recorrido final](evidencias-fase-5/recorrido-final.json): tres jobs con creaciones 2, 2 y 0, y dos existentes al restaurar; cerrado no reabierto y propietarios anteriores conservados |
 | Informe y conservación | [Índice de fase 5](evidencias-fase-5.json) y [conservación final](evidencias-fase-5/conservacion-final.json): seis contrastes informe/SOQL por IDs, 422 registros anteriores y diez nuevos; compartición adicional separada |
 | Preparación de instalación | [Guía](INSTALACION.md), [inspección](evidencias-fase-5/instalacion-inspeccion.json) y [conversión](evidencias-fase-5/instalacion-conversion.json): manifiesto completo de 36 miembros y conversión local de 42 archivos; sin instalación limpia |
 
@@ -61,8 +61,8 @@ El inventario de referencia contiene **432 registros de negocio**, suma de los 4
 
 La conservación final de fase 5 documenta 133 archivos de evidencia anteriores intactos, permiso temporal de reasignación retirado, tres reglas de ensayo inactivas, Login As=false y usuarios, asignaciones, grupos y trazas conservados. Son resultados históricos leídos localmente, no nuevas verificaciones remotas realizadas para el cierre.
 
-Los documentos de fases y JSON, incluidos intentos fallidos y estados de V1 abierta en aquel momento, mantienen su contenido original. La aceptación posterior se registra aquí y en los documentos de estado, sin atribuirla retrospectivamente a los ensayos.
+Los JSON, incluidos intentos fallidos y estados de V1 abierta en aquel momento, mantienen sus bytes y rutas originales. Las guías conservan sus resultados y estados históricos; sus nombres y referencias vigentes se recogen en la [correspondencia editorial](MANTENIMIENTO-EDITORIAL.md). La aceptación posterior se registra aquí y en los documentos de estado, sin atribuirla retrospectivamente a los ensayos.
 
-## Alcance del cierre documental
+## Alcance del cierre documental publicado
 
-Solo se actualiza documentación de aceptación, estado e instrucciones vigentes. Código, metadatos, permisos, datos, configuración e inventarios quedan fuera de cualquier modificación. Las comprobaciones de cierre son locales: enlaces relativos, coherencia de cifras, conservación de criterios e históricos y diferencias Git. No se ejecutan pruebas de aplicación ni operaciones Salesforce.
+El cierre de `184d17228c338586c78aef2432f3380ff848b22d` actualizó documentación de aceptación, estado e instrucciones. No modificó código, metadatos, permisos, datos, configuración ni inventarios. Sus comprobaciones fueron locales: enlaces relativos, coherencia de cifras, conservación de criterios e históricos y diferencias Git. No ejecutó pruebas de aplicación ni operaciones Salesforce. El [mantenimiento editorial posterior](MANTENIMIENTO-EDITORIAL.md) se documenta por separado y no amplía la aceptación técnica.

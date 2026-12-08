@@ -3,7 +3,7 @@
     <classAccesses><apexClass>ServicioRenovaciones</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>LoteRenovaciones</apexClass><enabled>true</enabled></classAccesses>
     <customPermissions><enabled>true</enabled><name>P06_ProcesarRenovaciones</name></customPermissions>
-    <description>Procesamiento técnico P06 con creación de seguimientos y resultados; sin edición de contratos o seguimientos, eliminación ni Author Apex.</description>
+    <description>Procesamiento técnico de renovaciones de contratos con creación de seguimientos y resultados; sin edición de contratos o seguimientos, eliminación ni Author Apex.</description>
     <fieldPermissions><editable>false</editable><field>SeguimientoRenovacion__c.Notas__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>SeguimientoRenovacion__c.Aplicable__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>SeguimientoRenovacion__c.DiasRestantes__c</field><readable>true</readable></fieldPermissions>
@@ -15,7 +15,7 @@
     <fieldPermissions><editable>true</editable><field>IncidenciaRenovacion__c.ClaveIntentada__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>IncidenciaRenovacion__c.Mensaje__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>IncidenciaRenovacion__c.CamposAfectados__c</field><readable>true</readable></fieldPermissions>
-    <label>P06 Operador de renovaciones</label>
+    <label>Operador de renovaciones</label>
     <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account</object><viewAllRecords>false</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>ContratoComercial__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>SeguimientoRenovacion__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>

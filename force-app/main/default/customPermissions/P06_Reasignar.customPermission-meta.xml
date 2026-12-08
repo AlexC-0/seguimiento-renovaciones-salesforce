@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Permite a coordinación cambiar responsables de contratos y seguimientos P06.</description>
+    <description>Permite a coordinación cambiar responsables de contratos y seguimientos de renovación.</description>
     <isLicensed>false</isLicensed>
-    <label>P06 Reasignar responsables</label>
+    <label>Reasignar responsables de contratos y seguimientos</label>
 </CustomPermission>

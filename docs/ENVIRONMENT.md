@@ -2,6 +2,10 @@
 
 Inspección local y verificación del destino realizadas el 23/11/2026. Las versiones de herramientas corresponden al inventario inicial; no constituyen una revisión general de compatibilidad.
 
+## Disponibilidad actual
+
+A 08/12/2026 solo se dispone de una org Developer compartida. La Developer Edition dedicada descrita en los ensayos siguientes es un antecedente histórico. El alias `p06-renovaciones-dev` y los recibos de entonces no acreditan autenticación ni disponibilidad actuales. No se exige crear otra org. Una operación futura requiere identificar y autorizar expresamente el destino y revisar su convivencia con otros componentes; esta revisión editorial no ha consultado ni autenticado organizaciones.
+
 ## Herramientas detectadas
 
 | Herramienta | Versión | Comprobación y limitación |
@@ -13,13 +17,13 @@ Inspección local y verificación del destino realizadas el 23/11/2026. Las vers
 | VS Code | 1.147.0 | Versión del ejecutable instalado |
 | Paquete principal Salesforce y extensión Apex | 68.12.0 | Manifiestos locales detectados; activación no comprobada |
 
-Salesforce CLI se utilizó para validar, desplegar y comprobar el modelo en el destino P06. Git permite versionar el proyecto. Java y las extensiones son auxiliares del editor.
+Salesforce CLI se utilizó para validar, desplegar y comprobar el modelo en el destino histórico de renovaciones. Git permite versionar el proyecto. Java y las extensiones son auxiliares del editor.
 
-## Destino de fase 1B
+## Destino histórico de comprobación del modelo
 
-Cuenta existente identificada expresamente para P06 y autenticada desde Chrome habitual. Alias local: `p06-renovaciones-dev`. La identidad recibida por la CLI coincidió con la cuenta indicada. No se ha creado otra organización ni se ha establecido un destino global.
+Cuenta entonces existente identificada expresamente para el ensayo de renovaciones y autenticada desde Chrome habitual. Alias local: `p06-renovaciones-dev`. La identidad recibida por la CLI coincidió con la cuenta indicada. No se ha creado otra organización ni se ha establecido un destino global.
 
-La consulta de Organization confirmó Developer Edition, IsSandbox=false y conexión con API 65.0. La edición de desarrollo y la identidad explícita acreditan el destino no productivo; IsSandbox=false aislado no lo demuestra. No existían los cuatro nombres de objetos P06 antes del despliegue.
+La consulta de Organization confirmó Developer Edition, IsSandbox=false y conexión con API 65.0. La edición de desarrollo y la identidad explícita acreditan el destino no productivo; IsSandbox=false aislado no lo demuestra. No existían los cuatro nombres de objetos de renovaciones antes del despliegue.
 
 El identificador de organización se conserva en el estado local excluido de Git para vincular operaciones. No se publican usuarios, direcciones de instancia ni archivos de autenticación. Cada comando remoto especifica el destino.
 
@@ -51,7 +55,7 @@ La inspección inicial no encontró los archivos globales de configuración comp
 
 En fase 1A se convirtió el modelo inicial de cuatro objetos, 35 campos y 18 reglas con status 0, sin validación remota. Al preparar fase 1B se repitió la conversión con el manifiesto acotado, también correcta. Son resultados anteriores a la corrección del lookup y no se presentan como compilación de Salesforce.
 
-El lanzador de CLI emitió avisos auxiliares de acceso denegado al consultar procesos de Windows en comprobaciones locales. No se cambiaron herramientas ni configuración global para eliminarlos. No se inspeccionaron otros repositorios ni se reutilizaron organizaciones ajenas. La asociación incorrecta inicial del alias P06 se retiró antes de consultar ese destino; las demás credenciales y alias se conservaron.
+El lanzador de CLI emitió avisos auxiliares de acceso denegado al consultar procesos de Windows en comprobaciones locales. No se cambiaron herramientas ni configuración global para eliminarlos. No se inspeccionaron otros repositorios ni se reutilizaron organizaciones ajenas. La asociación incorrecta inicial del alias del ensayo de renovaciones se retiró antes de consultar ese destino; las demás credenciales y alias se conservaron.
 
 ## Límites al cierre de fase 1B
 
@@ -61,15 +65,15 @@ No se ha comprobado el runtime Java efectivo de las extensiones ni el funcionami
 
 El destino y API 65.0 se conservaron. Se ocuparon las dos licencias Salesforce libres con identidades ficticias: uso final 4/4; Salesforce Platform 0/6. La configuración final y la exclusividad del permiso técnico se verificaron en [configuracion.json](evidencias-fase-2/configuracion.json). No hubo contratación, correos de bienvenida ni restablecimientos.
 
-Perfil mínimo propio, dos Permission Sets, roles y grupos P06 comprobados en sesiones reales. No se modificaron usuarios reales, perfiles compartidos, herramientas globales ni la compartición de Account o User. Los cuatro objetos P06 mantienen Private.
+Perfil mínimo propio, dos Permission Sets, roles y grupos de renovaciones comprobados en sesiones reales. No se modificaron usuarios reales, perfiles compartidos, herramientas globales ni la compartición de Account o User. Los cuatro objetos de renovaciones mantienen Private.
 
 Las pruebas usaron el Chrome habitual mediante Playwright MCP 0.0.86 temporal en loopback. La configuración global de Playwright no se actualizó. Al cerrar, la conexión temporal se detuvo y el acceso delegado quedó restaurado a false, con [lectura de verificación](evidencias-fase-2/restauracion.json). Inventarios, identidades, cookies y autenticación quedan fuera de Git.
 
-Los [resultados de fase 2](FASE-2.md) sustituyen los pendientes comerciales anteriores. La comprobación del runtime Java y del servicio de lenguaje Apex sigue fuera del alcance.
+Los [resultados de fase 2](GESTION-COMERCIAL.md) sustituyen los pendientes comerciales anteriores. La comprobación del runtime Java y del servicio de lenguaje Apex sigue fuera del alcance.
 
 ## Entorno de fase 3
 
-Se reutiliza exclusivamente p06-renovaciones-dev, Developer Edition, API 65.0. Cada script remoto verifica Organization contra el recibo privado de fase 1B. No se crean usuarios persistentes ni se cambian destinos globales, herramientas o dependencias. Los scripts Node reutilizan los módulos de la CLI instalada mediante scripts/fase-2/salesforce.cjs; P06_SF_MODULES permite indicar esa ruta existente sin instalar paquetes.
+En ese ensayo se reutilizó exclusivamente p06-renovaciones-dev, Developer Edition, API 65.0. Cada script remoto verifica Organization contra el recibo privado de fase 1B. No se crean usuarios persistentes ni se cambian destinos globales, herramientas o dependencias. Los scripts Node reutilizan los módulos de la CLI instalada mediante scripts/gestion-comercial/salesforce.cjs; P06_SF_MODULES permite indicar esa ruta existente sin instalar paquetes.
 
 La cuenta técnica recibe P06_OperadorRenovaciones y pertenencia a P06_Operadores; conserva su perfil previo. Las asignaciones A/B y P06_VerificacionModelo permanecen intactas. Login As=false confirmado por Metadata API al terminar. No se utiliza el navegador ni se restablece el puente temporal de fase 2.
 
@@ -91,15 +95,15 @@ El 24/11/2026 se comprobó el destino p06-renovaciones-dev con API 65.0 y la ide
 
 Los ensayos usaron CLI/API y no requirieron navegador ni Login As. Corte 2026-11-24, fin 2026-12-24 y zona Salesforce Europe/Paris. Los timestamps de evidencia están en UTC. Usuarios y permisos comerciales conservados.
 
-La única configuración temporal fue P06_F4A_RechazoAcotado, inicialmente ausente, limitada a la creación para un contrato nuevo exacto. Se validó antes de cada despliegue y quedó inactiva verificada. Los paquetes MDAPI se conservan bajo docs/evidencias-fase-4a, fuera del paquete de aplicación. ZIP con manifiesto raíz y separadores /; los rechazos de empaquetado anteriores se conservan. No hubo cambios de aplicación, servicios, túneles ni reintentos automáticos. [Resultados y recibos](FASE-4A.md).
+La única configuración temporal fue P06_F4A_RechazoAcotado, inicialmente ausente, limitada a la creación para un contrato nuevo exacto. Se validó antes de cada despliegue y quedó inactiva verificada. Los paquetes MDAPI se conservan bajo docs/evidencias-fase-4a, fuera del paquete de aplicación. ZIP con manifiesto raíz y separadores /; los rechazos de empaquetado anteriores se conservan. No hubo cambios de aplicación, servicios, túneles ni reintentos automáticos. [Resultados y recibos](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md).
 
 ## Entorno de fase 4B
 
-El 24/11/2026 se verificó el mismo destino P06 con API 65.0. Node 24.13.0 y CLI 2.158.7 reutilizados sin cambios globales. La instantánea inicial registró cero Batch activos, 14999 solicitudes API y 250000 ejecuciones asíncronas disponibles; no son garantías de capacidad.
+El 24/11/2026 se verificó el mismo destino histórico de renovaciones con API 65.0. Node 24.13.0 y CLI 2.158.7 reutilizados sin cambios globales. La instantánea inicial registró cero Batch activos, 14999 solicitudes API y 250000 ejecuciones asíncronas disponibles; no son garantías de capacidad.
 
 Se validaron y desplegaron dos reglas temporales limitadas a un contrato nuevo para rechazar seguimiento y auditoría de Creación. Ambas quedaron inactivas verificadas antes de recuperar; F4A permaneció inactiva. Los ZIP y recibos están fuera del paquete de aplicación. Una traza USER_DEBUG limitada al operador y su DebugLevel propios se retiraron después de recoger logs del rollback; la traza anterior no cambió.
 
-Cuatro jobs del ensayo, dos recuperaciones manuales. Corte 2026-11-24, fin 2026-12-24, Europe/Paris; evidencia en UTC. Conexión CLI/API sin navegador ni Login As. No se modificaron usuarios, permisos o configuración global. 48 registros nuevos conservados junto a los 374 anteriores. [Detalle y restauración](FASE-4B.md).
+Cuatro jobs del ensayo, dos recuperaciones manuales. Corte 2026-11-24, fin 2026-12-24, Europe/Paris; evidencia en UTC. Conexión CLI/API sin navegador ni Login As. No se modificaron usuarios, permisos o configuración global. 48 registros nuevos conservados junto a los 374 anteriores. [Detalle y restauración](REVERSION-ABORTO-Y-RECUPERACION.md).
 
 ## Entorno de fase 5
 
@@ -107,4 +111,4 @@ El 24/11/2026 se verificaron Organization e identidad técnica frente a los reci
 
 Se utilizaron CLI/API para tres lanzamientos acotados y transferencia técnica de un contrato nuevo. P06_F5_ReasignacionTemporal concedió únicamente P06_Reasignar al operador existente durante la transferencia; asignación y componente retirados y ausencia efectiva comprobada. Paquetes y recibos quedan fuera de force-app. Usuarios, permisos originales, grupos, roles, perfiles y trazas conservados; Login As=false y tres reglas F4A/F4B inactivas. Se mantiene una compartición Manual Read nueva, necesaria para el propietario del seguimiento anterior.
 
-No se creó ni autenticó otra organización ni se usó navegador, Login As, servicios o túneles. Diez registros nuevos conservados junto a 422 anteriores. La conversión de instalación se realizó en un directorio temporal externo; no hubo instalación limpia ni despliegue del manifiesto conjunto. [Resultados](FASE-5.md) y [restauración/conservación](evidencias-fase-5/conservacion-final.json).
+No se creó ni autenticó otra organización ni se usó navegador, Login As, servicios o túneles. Diez registros nuevos conservados junto a 422 anteriores. La conversión de instalación se realizó en un directorio temporal externo; no hubo instalación limpia ni despliegue del manifiesto conjunto. [Resultados](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md) y [restauración/conservación](evidencias-fase-5/conservacion-final.json).

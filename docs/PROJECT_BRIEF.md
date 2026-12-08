@@ -16,7 +16,7 @@ El lanzamiento de fase 3 fija una sola fecha de corte a partir de la fecha local
 
 Solo serán elegibles contratos Activos con vencimiento dentro de esa ventana. Los datos actuales se releerán antes de crear seguimientos de cada lote, usando siempre el corte original. Los contratos que entren después de la selección inicial podrán recogerse en otra ejecución. El procesamiento no recalculará el corte entre lotes ni al cruzar medianoche.
 
-La relectura reduce la obsolescencia; no demuestra por sí sola aislamiento frente a cambios concurrentes. La política transaccional está implementada en el Batch y documentada en [DECISIONES-FASE-3](DECISIONES-FASE-3.md); los ensayos reales y sus límites se consolidan en [ACEPTACION-V1](ACEPTACION-V1.md).
+La relectura reduce la obsolescencia; no demuestra por sí sola aislamiento frente a cambios concurrentes. La política transaccional está implementada en el Batch y documentada en [DECISIONES-FASE-3](DECISIONES-PROCESAMIENTO.md); los ensayos reales y sus límites se consolidan en [ACEPTACION-V1](ACEPTACION-V1.md).
 
 ## Identidad y cambios
 
@@ -46,9 +46,9 @@ La recuperación será manual, con revisión de resultados persistidos, incidenc
 
 ## Criterios de aceptación funcional
 
-La [matriz consolidada AC-01 a AC-20](ACEPTACION-V1.md) contiene evidencia, nivel, cobertura parcial y límites aceptados. El [recorrido funcional](FASE-5.md) documenta los cambios de vencimiento y responsable y la aceptación pendiente al terminar aquella fase; la decisión posterior se registra en [CIERRE-V1](CIERRE-V1.md). Los criterios exigidos de la tabla siguiente se conservan.
+La [matriz consolidada AC-01 a AC-20](ACEPTACION-V1.md) contiene evidencia, nivel, cobertura parcial y límites aceptados. El [recorrido funcional](CAMBIOS-DE-VENCIMIENTO-Y-RESPONSABLE.md) documenta los cambios de vencimiento y responsable y la aceptación pendiente al terminar aquella fase; la decisión posterior se registra en [CIERRE-V1](CIERRE-V1.md). Los criterios exigidos de la tabla siguiente se conservan.
 
-La tabla define la aceptación integral de V1. Fase 1B comprobó el modelo declarativo con 117 casos; fase 2 comprobó las funciones comerciales de AC-14, las denegaciones ordinarias de AC-15, el informe AC-16 y la conservación de AC-17. Fase 3 incorpora operador, procesamiento, identidad y repetición, con pruebas unitarias y dos jobs reales de tres lotes. [FASE-3.md](FASE-3.md) conserva esa evidencia histórica. [FASE-4A.md](FASE-4A.md) añade solapamiento observado, rechazo individual y recuperación manual. La fase 4B añade reversión completa de lote y aborto previo al inicio. La colisión de inserción, el cruce real de medianoche, el cambio estacional y el aborto durante el procesamiento siguen sin demostración real; no se equipara la aceptación con límites a la verificación íntegra de estos criterios.
+La tabla define la aceptación integral de V1. Fase 1B comprobó el modelo declarativo con 117 casos; fase 2 comprobó las funciones comerciales de AC-14, las denegaciones ordinarias de AC-15, el informe AC-16 y la conservación de AC-17. Fase 3 incorpora operador, procesamiento, identidad y repetición, con pruebas unitarias y dos jobs reales de tres lotes. [PROCESAMIENTO-POR-LOTES.md](PROCESAMIENTO-POR-LOTES.md) conserva esa evidencia histórica. [SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md](SOLAPAMIENTO-Y-RECHAZO-INDIVIDUAL.md) añade solapamiento observado, rechazo individual y recuperación manual. La fase 4B añade reversión completa de lote y aborto previo al inicio. La colisión de inserción, el cruce real de medianoche, el cambio estacional y el aborto durante el procesamiento siguen sin demostración real; no se equipara la aceptación con límites a la verificación íntegra de estos criterios.
 
 | ID | Escenario | Resultado exigido |
 |---|---|---|
@@ -99,7 +99,7 @@ Al cierre de fase 4A, AC-08, el cruce real de medianoche de AC-03 y el cambio es
 | AC-16 | Informe y SOQL coinciden en 179 IDs, 19 nuevos incluidos y un cerrado excluido | Cuenta técnica, no nueva sesión comercial |
 | AC-17 | 374 anteriores y 82 evidencias intactos, 48 nuevos conservados, historias adversas sin cambios | Se separan campos temporales y de visualización |
 
-No se amplía la cobertura de colisión de inserción, medianoche o cambio estacional. La conservación de datos tras recuperación no limpia automáticamente RequiereReconciliacion de los intentos adversos. V1 sigue abierta. [Resultados de fase 4B](FASE-4B.md).
+No se amplía la cobertura de colisión de inserción, medianoche o cambio estacional. La conservación de datos tras recuperación no limpia automáticamente RequiereReconciliacion de los intentos adversos. V1 sigue abierta. [Resultados de fase 4B](REVERSION-ABORTO-Y-RECUPERACION.md).
 
 ## Límites de fase 1A
 

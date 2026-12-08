@@ -4,7 +4,7 @@ public with sharing class ServicioRenovaciones {
 
     public static void exigirPermiso() {
         if (!FeatureManagement.checkPermission('P06_ProcesarRenovaciones')) {
-            throw new AccesoDenegadoException('Se requiere el permiso de procesamiento P06.');
+            throw new AccesoDenegadoException('Se requiere el permiso Procesar renovaciones de contratos para lanzar, consultar o contrastar el procesamiento.');
         }
     }
 
@@ -23,7 +23,7 @@ public with sharing class ServicioRenovaciones {
             !EjecucionRenovacion__c.SObjectType.getDescribe().isCreateable() ||
             !EjecucionRenovacion__c.SObjectType.getDescribe().isUpdateable() ||
             !IncidenciaRenovacion__c.SObjectType.getDescribe().isCreateable()) {
-            throw new AccesoDenegadoException('Faltan permisos de objeto para el procesamiento P06.');
+            throw new AccesoDenegadoException('Faltan permisos de objeto para leer contratos y crear seguimientos, ejecuciones e incidencias de renovación, o actualizar ejecuciones.');
         }
         if (contratos != null) {
             for (Id contrato : contratos) {
@@ -76,7 +76,7 @@ public with sharing class ServicioRenovaciones {
             AccessLevel.SYSTEM_MODE);
         if (trabajos.size() != 1 || trabajos[0].JobType != 'BatchApex' ||
             trabajos[0].ApexClass.Name != 'LoteRenovaciones') {
-            throw new ContextoInvalidoException('El trabajo no corresponde al Batch P06 y su solicitante.');
+            throw new ContextoInvalidoException('El trabajo no corresponde al procesamiento de renovaciones y su solicitante.');
         }
         return trabajos[0];
     }
